@@ -155,6 +155,39 @@ h2{font-size:17px;margin:0}
 .confirm{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:center;justify-content:center;padding:20px}
 .confirm .box{background:var(--card);border-radius:14px;padding:20px;max-width:340px;width:100%}
 .confirm .row{display:flex;gap:10px;margin-top:16px}
+
+/* ---------- stage2 ---------- */
+body{font-size:calc(16px * var(--fs,1))}
+.stem{font-size:calc(17px * var(--fs,1))}
+.opt .t{font-size:calc(16px * var(--fs,1))}
+.examhome{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;box-shadow:var(--shadow)}
+.examhome .cd{font-size:26px;font-weight:800;color:var(--brand)}
+.examhome .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:8px;font-size:14px}
+.calcbox{margin-top:10px;background:var(--brand-soft);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.7}
+.calcbox .lab{font-weight:700;color:var(--brand);margin-bottom:4px}
+.calcbox .dispute{color:var(--bad);font-weight:700}
+mark.num{background:#fde68a;color:#111;border-radius:3px;padding:0 2px}
+@media (prefers-color-scheme: dark){ mark.num{background:#92600a;color:#fff} }
+.shared .toggle{float:right;color:var(--brand);font-size:13px;min-height:32px}
+.casebar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.casebar i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;background:var(--card)}
+.casebar i.done{background:var(--ok-bg);border-color:var(--ok)}
+.casebar i.bad{background:var(--bad-bg);border-color:var(--bad)}
+.casebar i.cur{outline:2px solid var(--brand)}
+.tablewrap{overflow-x:auto}
+.player{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-top:12px}
+.player .now{font-size:15px;line-height:1.7;min-height:76px}
+.pcontrols{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.pcontrols .btn{min-width:64px}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;min-height:36px}
+.chip.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.calc-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.calc-pad button{border:1px solid var(--line);border-radius:8px;background:var(--card);min-height:44px;font-size:16px}
+.calc-disp{font-size:22px;text-align:right;background:var(--chip);border-radius:8px;padding:8px 10px;min-height:44px;word-break:break-all}
+textarea.scratch{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:10px;font:inherit;min-height:80px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:var(--shadow)}
+.fcard .f{font-size:15px;font-weight:600;margin:4px 0}
 </style>
 </head>
 <body>
@@ -178,14 +211,21 @@ h2{font-size:17px;margin:0}
       <div class="stat alert"><b id="h-wrong">0</b><span>错题本</span></div>
       <div class="stat"><b id="h-due">0</b><span>今日待复习</span></div>
     </div>
+    <div class="examhome" id="exam-home"></div>
     <div id="continue-wrap"></div>
     <div class="modes">
-      <button class="mode primary" id="m-seq"><b>顺序练习</b><span>按题号一道道刷，可断点续练</span></button>
+      <button class="mode primary" id="m-listen"><b>自动听题</b><span>语音朗读，解放双眼刷题</span></button>
+      <button class="mode" id="m-seq"><b>顺序练习</b><span>按题号一道道刷，可断点续练</span></button>
       <button class="mode" id="m-rand"><b>随机练习</b><span>打乱顺序，检验真实掌握</span></button>
-      <button class="mode" id="m-wrong"><b>错题本<span class="badge hidden" id="wrong-badge"></span></b><span>答对一次移出，反复刷到清空</span></button>
-      <button class="mode" id="m-review"><b>到期复习<span class="badge hidden" id="due-badge"></span></b><span>按间隔重复安排，防遗忘</span></button>
+      <button class="mode" id="m-quick"><b>快速背题</b><span>只看正确答案与记忆点，快速过题</span></button>
       <button class="mode" id="m-exam"><b>模拟考试</b><span>计时计分，交卷后统一看解析</span></button>
+      <button class="mode" id="m-calc"><b>计算专项</b><span>公式卡、计算错题、换数字练习</span></button>
+      <button class="mode" id="m-case"><b>共用题干专项</b><span>按案例整组练习与复盘</span></button>
+      <button class="mode" id="m-wrong"><b>错题本<span class="badge hidden" id="wrong-badge"></span></b><span>按错误次数筛选攻克</span></button>
+      <button class="mode" id="m-review"><b>到期复习<span class="badge hidden" id="due-badge"></span></b><span>按间隔重复安排，防遗忘</span></button>
+      <button class="mode" id="m-multi"><b>多选强化</b><span>专练多选题，防漏选误选</span></button>
       <button class="mode" id="m-fav"><b>我的收藏</b><span>收藏的题目单独练</span></button>
+      <button class="mode" id="m-formula"><b>公式速查</b><span>全部公式卡与口诀</span></button>
     </div>
     <button class="mode recite" id="m-recite"><b>背题模式</b><span>答案直接高亮，不用点选，翻页背诵</span></button>
 
@@ -202,6 +242,7 @@ h2{font-size:17px;margin:0}
       <button class="linkbtn" id="m-examlog">考试记录</button>
       <button class="linkbtn" id="m-safety">学习记录与数据安全</button>
       <button class="linkbtn" id="m-backup">备份导出/导入</button>
+      <button class="linkbtn" id="m-font">字号：标准</button>
     </div>
     <p class="notice">题目来源：上海交通大学医学院公共营养师培训内部资料，仅供个人学习，请勿外传。<br>进度、错题与收藏按档案保存在本机浏览器中，并会自动在本机生成历史快照；如需恢复旧记录或导出备份，请到「学习记录与数据安全」。注意：微信内置浏览器与手机系统浏览器的数据互不相通，在哪个浏览器刷题就尽量固定用哪个；换设备或清理浏览器数据后本地记录会丢失，建议定期导出备份存好，清了也能导回来。</p>
   </section>
@@ -261,13 +302,14 @@ h2{font-size:17px;margin:0}
         <span class="tag gray" id="q-bank">理论单选</span>
         <button class="favbtn" id="q-fav" aria-label="收藏">☆</button>
       </div>
-      <div class="shared hidden" id="q-shared"><span class="lab">共用题干</span><span id="q-shared-t"></span></div>
+      <div class="shared hidden" id="q-shared"><button class="toggle" id="q-shared-toggle">收起</button><span class="lab">共用题干</span><span id="q-case-pos"></span><div class="tablewrap" id="q-shared-t"></div><div class="casebar" id="q-casebar"></div></div>
       <div class="stem" id="q-stem"></div>
       <div class="opts" id="q-opts"></div>
       <button class="btn main hidden" id="q-confirm" style="width:100%;margin-top:14px">确认答案</button>
       <div class="verdict hidden" id="q-verdict"></div>
       <div class="expl hidden" id="q-expl"></div>
     </div>
+    <div id="q-tools"></div>
     <div class="qnav">
       <button class="btn" id="q-prev">上一题</button>
       <button class="btn main" id="q-next">下一题</button>
@@ -286,8 +328,10 @@ h2{font-size:17px;margin:0}
       <div class="pass" id="r-pass"></div>
       <div class="small" id="r-detail" style="margin-top:8px"></div>
     </div>
+    <div class="small" id="r-target" style="margin-top:8px"></div>
     <div class="qnav">
       <button class="btn" id="r-review">逐题回顾</button>
+      <button class="btn" id="r-redo">重练本次错题</button>
       <button class="btn main" id="r-again">再考一次</button>
     </div>
   </section>
@@ -298,6 +342,49 @@ h2{font-size:17px;margin:0}
       <button class="back" data-back>‹ 返回</button><div class="ttl" id="l-title">记录</div>
     </div></div>
     <div id="l-body"></div>
+  </section>
+
+  <!-- ======== 自动听题 ======== -->
+  <section id="v-listen" class="hidden">
+    <div class="qhead"><div class="row">
+      <button class="back" id="li-back">‹ 退出</button><div class="ttl">自动听题</div>
+      <div class="cnt" id="li-count"></div>
+    </div></div>
+    <div id="li-setup"></div>
+    <div class="player hidden" id="li-player">
+      <div class="small" id="li-meta"></div>
+      <div class="now" id="li-now"></div>
+      <div class="small" id="li-status"></div>
+      <div class="pcontrols">
+        <button class="btn" id="li-prev">上一题</button>
+        <button class="btn main" id="li-play">播放</button>
+        <button class="btn" id="li-next">下一题</button>
+        <button class="btn" id="li-repeat">重读本题</button>
+        <button class="btn" id="li-fav">收藏</button>
+        <button class="btn" id="li-mark">标记复习</button>
+      </div>
+      <div class="small" style="margin-top:10px">听题记录单独统计，不计入已练与掌握判定。锁屏后能否继续播放取决于手机浏览器策略，建议保持页面在前台。</div>
+    </div>
+  </section>
+
+  <!-- ======== 换数字练习 ======== -->
+  <section id="v-variant" class="hidden">
+    <div class="qhead"><div class="row">
+      <button class="back" id="va-back">‹ 退出</button><div class="ttl" id="va-title">换数字练习</div>
+      <div class="cnt" id="va-count"></div>
+    </div></div>
+    <div class="qcard">
+      <div class="tags"><span class="tag">系统生成变式题</span><span class="tag gray" id="va-cat"></span></div>
+      <div class="stem" id="va-stem"></div>
+      <div class="opts" id="va-opts"></div>
+      <div class="verdict hidden" id="va-verdict"></div>
+      <div class="expl hidden" id="va-expl"></div>
+    </div>
+    <div class="qnav">
+      <button class="btn" id="va-skip">跳过</button>
+      <button class="btn main" id="va-next">下一题</button>
+    </div>
+    <p class="small" style="margin-top:10px">变式题由系统按公式生成，与 1615 道原题完全隔离，成绩单独统计，不进原题错题本。</p>
   </section>
 
 </div>
@@ -341,11 +428,92 @@ const BANKS = {
 const BANK_KEYS = Object.keys(BANKS);
 const BYID = {};
 QUESTIONS.forEach(q => { q.id = q.b + "-" + q.n; BYID[q.id] = q; });
+/* ===== V2 第二阶段：计算题补充解析（独立覆盖数据，不改原题字段） ===== */
+const CALC_INFO = {"theory-single-278": {"cat": "soy-convert", "point": "豆制品按蛋白质含量折合成大豆量", "formula": "折合大豆量(g) = 豆制品摄入量(g) × 蛋白质含量(g/100g) ÷ 35.1", "given": "豆奶粉500g，每100g含蛋白质27.4g；每100g黄豆含蛋白质35.1g", "sub": "500×27.4÷35.1", "steps": "①500g豆奶粉含蛋白质 500×27.4/100=137g；②折合大豆 137÷35.1×100≈390.3g，取整约390g。", "result": "390g", "resultNum": 390, "unit": "g", "trap": "折算基准是蛋白质而非重量本身，除数35.1是黄豆的蛋白质含量，不要误用奶类的3。", "mnemonic": "豆折豆看蛋白，除以三五点一"}, "theory-single-425": {"cat": "other-calc", "point": "视黄醇活性当量与β-胡萝卜素的换算", "formula": "β-胡萝卜素(μg) = 视黄醇活性当量(μg RAE) × 12", "given": "1μg视黄醇活性当量（RAE）；膳食全反式β-胡萝卜素转化系数12:1", "sub": "1×12", "steps": "①膳食全反式β-胡萝卜素12μg才相当于1μg RAE；②1×12=12μg。", "result": "12μg", "resultNum": 12, "unit": "μg", "trap": "不要与旧视黄醇当量（RE，6:1）混淆，现行RAE对膳食β-胡萝卜素用12:1。", "mnemonic": "RAE换胡萝卜，一乘十二"}, "theory-single-474": {"cat": "energy-unit", "point": "千卡与千焦的能量单位换算", "formula": "能量(kJ) = 能量(kcal) ÷ 0.239；1kcal = 4.184kJ", "given": "0.239kcal；换算系数1kJ≈0.239kcal", "sub": "0.239÷0.239", "steps": "①1kJ约等于0.239kcal；②0.239÷0.239=1，即0.239kcal相当于1kJ。", "result": "1kJ", "resultNum": 1, "unit": "kJ", "trap": "方向别弄反：kcal换kJ乘4.184，kJ换kcal乘0.239；选项B的“lkJ”为1kJ的排版误写。", "mnemonic": "一千卡四点一八四焦，千焦零点二三九卡"}, "theory-single-659": {"cat": "raw-cooked", "point": "面粉（生重）与馒头（熟重）的生熟换算", "formula": "馒头重(g) = 面粉重(g) × (35÷25)（食物交换份：25g谷物≈35g面制品）", "given": "面粉50g；交换份25g谷物相当于35g馒头等面制品；膳食指南附表50g面粉≈70~80g馒头", "sub": "50×35÷25", "steps": "①生熟比 35/25=1.4；②50×1.4=70g；③70g落在70~80g标准分量区间内，选项中75g为该区间代表值，选D。", "result": "约70g（选项75g）", "resultNum": 70, "unit": "g", "trap": "馒头吸水增重，熟重大于生重，不要选50g；大米50g≈100~120g米饭是另一组生熟比，别混用。", "mnemonic": "面粉变馒头，乘一点四"}, "theory-multi-24": {"cat": "equal-energy", "point": "食物交换份与常见食物的等能量估算", "formula": "能量(kcal) ≈ 食物份数 × 90kcal/份；谷类约每50g（1两）供能约180~200kcal", "given": "目标能量约200kcal；1个食物交换份约90kcal；蔬菜能量密度低，纯脂肪9kcal/g", "sub": "2×90=180≈200", "steps": "①2个食物份=2×90=180kcal≈200kcal（B对）；②1两面条约50g谷类，约180~200kcal（A对）；③500g蔬菜多为水分、能量远低于200kcal（C错）；④2勺脂肪按原解析口径能量远超200kcal（D错）。", "result": "A、B约可提供200kcal", "resultNum": null, "unit": "kcal", "trap": "“大约”题按交换份估算即可，不要用生重逐项精算；蔬菜能量密度最低，不能凑200kcal。", "mnemonic": "一份九十卡，两份近二百"}, "theory-multi-230": {"cat": "reverse-grams", "point": "由总能量与供能比反推三大营养素克数", "formula": "营养素克数 = 总能量 × 供能比 ÷ 产能系数（蛋白质/碳水4、脂肪9 kcal/g）；脂肪供能比 = 100% − 蛋白质供能比 − 碳水供能比", "given": "总能量2000kcal；蛋白质供能比12%；碳水化合物供能比58%", "sub": "蛋白质：2000×12%÷4；脂肪供能比：100%−12%−58%", "steps": "①蛋白质=2000×12%÷4=60g（B对）；②碳水=2000×58%÷4=290g≠200g（C错）；③脂肪供能比=30%，脂肪供能=2000×30%=600kcal≠400kcal（A错）；④脂肪克数=600÷9≈66.7g（D对）。", "result": "B、D正确（蛋白质60g，脂肪66.7g）", "resultNum": null, "unit": "g", "trap": "先求脂肪供能比再换克数；碳水和蛋白质都除以4，脂肪除以9，别用错产能系数。", "mnemonic": "蛋白碳水四，脂肪九；先求占比再除系数"}, "skills-24": {"cat": "energy", "point": "食谱总能量与需要量比较及优先调整项", "formula": "总能量 = Σ各食物能量；脂肪供能 = 脂肪克数 × 9kcal/g", "given": "食谱表合计能量2334.4kcal（题面注明表中数字无需深究）；临近退休男性教师轻体力活动需要量约1950kcal；植物油35g", "sub": "35×9=315；2334.4 > 约1950", "steps": "①表合计2334.4kcal，高于该教师约1950kcal的需要量，能量超标；②植物油35g供能35×9≈315kcal，能量密度最高、调整幅度最大；③优先减少食用油，选A。", "result": "能量超标，先减少食用油", "resultNum": null, "unit": "kcal", "trap": "判断超标要先与需要量比大小；减能量优先动纯油脂，不要先去掉鸡蛋等优质蛋白食物。", "mnemonic": "超标先减油，一克九千卡"}, "skills-139": {"cat": "energy", "point": "由三大营养素克数计算总能量", "formula": "总能量(kcal) = 蛋白质(g)×4 + 脂肪(g)×9 + 碳水化合物(g)×4", "given": "平均每人每日蛋白质40g、脂肪40g、碳水化合物170g", "sub": "40×4 + 40×9 + 170×4", "steps": "①蛋白质供能40×4=160kcal；②脂肪供能40×9=360kcal；③碳水供能170×4=680kcal；④合计160+360+680=1200kcal。", "result": "1200kcal", "resultNum": 1200, "unit": "kcal", "trap": "脂肪产能系数是9不是4；三项都要算，不能只加蛋白质和碳水。", "mnemonic": "蛋白碳水四，脂肪九"}, "skills-143": {"cat": "other-calc", "point": "一日三餐谷类食物摄入量合计", "formula": "谷类摄入量(g) = Σ各餐谷类食物生重(g)", "given": "早餐玉米面粉100g；中餐面粉50g；晚餐面粉60g；豆浆、咸菜、酱类不计入谷类", "sub": "100 + 50 + 60", "steps": "①早餐谷类100g；②中餐谷类50g；③晚餐谷类60g；④合计100+50+60=210g。", "result": "210g", "resultNum": 210, "unit": "g", "trap": "只累加谷类生重（面粉），豆浆属豆类、咸菜酱类不算谷类，不要把配菜重量加进来。", "mnemonic": "谷类只加粉面，三餐逐项累"}, "skills-160": {"cat": "bmi", "point": "BMI计算与青少年消瘦程度判断", "formula": "BMI(kg/m²) = 体重(kg) ÷ 身高(m)²", "given": "丽丽15岁，身高145cm（1.45m），体重34kg", "sub": "34÷1.45²", "steps": "①身高换算1.45m，1.45²=2.1025；②BMI=34÷2.1025≈16.2；③对照青少年BMI评价标准，属轻度消瘦，选B。", "result": "BMI≈16.2，轻度消瘦", "resultNum": 16.2, "unit": "kg/m²", "trap": "身高必须先换成米再平方；青少年用年龄别BMI标准判断，不要直接套成人18.5界值下结论（本例两口径方向一致）。", "mnemonic": "体重除以身高平方，身高先变米"}, "skills-187": {"cat": "energy-ratio", "point": "脂肪供能比的计算", "formula": "脂肪供能比 = 脂肪克数 × 9 ÷ 总能量 × 100%；总能量 = 蛋白质×4 + 脂肪×9 + 碳水×4", "given": "平均每日蛋白质40g、脂肪40g、碳水化合物170g", "sub": "40×9÷1200", "steps": "①总能量=40×4+40×9+170×4=160+360+680=1200kcal；②脂肪供能=40×9=360kcal；③脂肪供能比=360÷1200×100%=30%。", "result": "30%", "resultNum": 30, "unit": "%", "trap": "分母是总能量不是食物总重量；先算总能量再求占比，脂肪分子别忘了乘9。", "mnemonic": "供能比等于该项能量除总能量"}, "skills-220": {"cat": "detection-rate", "point": "超重检出率的计算公式", "formula": "检出率 = 检出人数 ÷ 受检总人数 × 100%", "given": "受检总人数650人，超重检出357人", "sub": "357÷650×100%", "steps": "①检出率以受检总人数为分母；②357÷650×100%≈54.9%；③与公式选项A一致（D缺×100%不完整）。", "result": "357/650×100%≈54.9%", "resultNum": 54.9, "unit": "%", "trap": "分母是受检总人数650，不是未检出人数（650−357）；结果要乘100%写成百分数。", "mnemonic": "检出除以受检，再乘百分百"}, "skills-227": {"cat": "energy", "point": "由三大营养素摄入量计算每日总能量", "formula": "总能量(kcal) = 蛋白质(g)×4 + 脂肪(g)×9 + 碳水化合物(g)×4", "given": "刘先生每日蛋白质42.6g、脂肪63g、碳水化合物218.4g", "sub": "42.6×4 + 63×9 + 218.4×4", "steps": "①蛋白质供能42.6×4=170.4kcal；②脂肪供能63×9=567.0kcal；③碳水供能218.4×4=873.6kcal；④合计170.4+567.0+873.6=1611.0kcal。原选项A为1610.6kcal，相差0.4kcal，见争议说明。", "result": "1611.0kcal（选项A为1610.6kcal）", "resultNum": 1611.0, "unit": "kcal", "trap": "三项分别乘系数再相加，中间结果别提前四舍五入；本题按题给克数精确相加得1611.0，与选项差0.4。", "mnemonic": "蛋白碳水四，脂肪九", "dispute": true, "disputeNote": "按题干给出的蛋白质42.6g、脂肪63g、碳水化合物218.4g精确计算：42.6×4+63×9+218.4×4=170.4+567.0+873.6=1611.0kcal，与正确选项A的1610.6kcal相差0.4kcal（原解析将170.4+567+873.6误加为1610.6）。差异极小，疑为源数据克数四舍五入前数值所致；A仍是四选项中最接近者，原答案不改，仅标注争议。"}, "skills-275": {"cat": "per-capita", "point": "食堂就餐人均食物食用量计算", "formula": "人均食用量 = 食物总重量 ÷ 就餐人数", "given": "晚餐就餐20人；水饺生重11.5kg（面粉2.5kg、白菜5kg、猪肉1.25kg等原料另计）", "sub": "11.5÷20", "steps": "①人均量用成品生重除以人数；②11.5÷20=0.575kg/人；③按生重口径，选A。", "result": "0.575kg/人", "resultNum": 0.575, "unit": "kg/人", "trap": "分子用饺子生重11.5kg，不要把各原料重量重复相加（原料合计与生重口径不同，含和面加水等）；分母是就餐人数20。", "mnemonic": "人均等于总量除人数"}, "skills-306": {"cat": "reverse-grams", "point": "由能量与脂肪供能比上限反推脂肪克数并比较", "formula": "脂肪推荐上限(g) = 总能量 × 30% ÷ 9；超出量 = 实际摄入量 − 推荐上限", "given": "小明每日能量2100kcal，脂肪摄入93.3g；脂肪供能比推荐20%~30%", "sub": "2100×30%÷9；93.3−70", "steps": "①脂肪上限=2100×30%÷9=70g；②实际93.3g＞70g；③超出93.3−70=23.3g，选D。", "result": "超过推荐上限23.3g", "resultNum": 23.3, "unit": "g", "trap": "先把30%供能比换成克数（除以9）再比较；问的是超出量23.3g，不是上限本身70g，别选A。", "mnemonic": "上限先换克，实际减上限"}, "skills-310": {"cat": "equal-energy", "point": "等能量口径下泥糊状与块状食物的替代量计算", "formula": "能量缺口(kcal) = 能量需要量 − 泥糊状食物供能；替代量(g) = 能量缺口 ÷ (块状能量系数 − 泥糊能量系数)", "given": "15月龄幼儿，能量需要量700kcal；泥糊状食物700g，能量系数0.8kcal/g；块状食物能量系数1.8kcal/g；配方奶400ml/d（原解析为空，本解析按题面能量缺口口径补齐）", "sub": "(700 − 700×0.8) ÷ (1.8 − 0.8)", "steps": "①泥糊状食物供能=700×0.8=560kcal；②能量缺口=700−560=140kcal；③每用1g块状食物等重替代1g泥糊状食物，多供能1.8−0.8=1.0kcal；④需替代140÷1.0=140g；⑤选项以50g为间隔，取最接近的150g，选B。", "result": "约140g，取150g", "resultNum": 140, "unit": "g", "trap": "缺口要用“需要量减现有供能”，每克替代的增益是两系数之差1.0kcal/g，不是直接用1.8去除缺口；140g与选项150g为选项间隔造成的近似，配方奶能量未计入题面缺口口径，属题目简化。", "mnemonic": "缺口除以系数差，等重替代补能量"}, "ppt-review-57": {"cat": "milk-convert", "point": "奶粉按蛋白质含量折合成鲜奶量", "formula": "折合鲜奶量(g) = 奶制品摄入量(g) × 蛋白质含量(g/100g) ÷ 3", "given": "奶粉500g，每100g含蛋白质22g；每100g鲜奶含蛋白质3g（题干后半截断，按奶类折算通用基准3g）", "sub": "500×22÷3", "steps": "①500g奶粉含蛋白质500×22/100=110g；②折合鲜奶110÷3×100≈3666.7g；③取整约3667g，选A。", "result": "3667g", "resultNum": 3667, "unit": "g", "trap": "奶类折算除数是3（鲜奶蛋白质含量），不要误用豆类的35.1；先算总蛋白质再折算。", "mnemonic": "奶折奶看蛋白，除以三"}, "ppt-review-102": {"cat": "person-days", "point": "24h回顾法按餐次折算人日数", "formula": "人日数 = Σ各餐餐次系数（早餐0.2 + 午餐0.4 + 晚餐0.4 = 1.0）", "given": "调查对象完成早餐、中餐回顾，未吃晚餐；餐次系数早0.2、午0.4、晚0.4", "sub": "0.2 + 0.4", "steps": "①早餐计0.2人日；②午餐计0.4人日；③晚餐未吃计0；④合计0.2+0.4=0.6人日，选C。", "result": "0.6", "resultNum": 0.6, "unit": "", "trap": "习惯性一日两餐者按1人日计，但24h回顾中某餐未吃要按餐次系数折算，不要直接记1.0。", "mnemonic": "早零点二午晚各零点四"}, "ppt-review-167": {"cat": "detection-rate", "point": "超重检出率的计算公式", "formula": "检出率 = 检出人数 ÷ 受检总人数 × 100%", "given": "受检总人数650人，超重检出357人（与skills-220同题数据）", "sub": "357÷650×100%", "steps": "①检出率以受检总人数为分母；②357÷650×100%≈54.9%；③与公式选项A一致（D缺×100%不完整）。", "result": "357/650×100%≈54.9%", "resultNum": 54.9, "unit": "%", "trap": "分母是受检总人数650，不是未检出人数（650−357）；结果要乘100%写成百分数。", "mnemonic": "检出除以受检，再乘百分百"}, "theory-single-571": {"cat": "person-days", "point": "按餐次比折算人日数", "formula": "人日数 = 所吃各餐餐次比之和（全天三餐=1人日）", "given": "餐次比：早餐20%、午餐40%、晚餐40%；该成员记录到早餐、午餐", "sub": "20% + 40%", "steps": "①人日数按餐次比折算，吃一餐记该餐餐次比；②早餐0.20+午餐0.40=0.60；③即0.6人日（题干“人口数”应为人日数）。", "result": "0.6人日", "resultNum": 0.6, "unit": "人日", "trap": "没吃的晚餐40%不能计入；三餐全吃才是1.0。", "mnemonic": "吃几餐，记几成"}, "theory-single-728": {"cat": "milk-convert", "point": "奶制品按蛋白质含量折合成鲜奶量", "formula": "鲜奶量(g) = 奶制品量(g) × 奶制品蛋白质含量(g/100g) ÷ 鲜奶蛋白质含量(g/100g)", "given": "奶粉15g，每100g奶粉蛋白质22g；每100g鲜奶蛋白质3g", "sub": "15 × 22 ÷ 3", "steps": "①15g奶粉含蛋白质15×22/100=3.3g；②鲜奶蛋白质3g/100g，折合鲜奶3.3÷3×100=110g（即15×22÷3=110）。", "result": "110g", "resultNum": 110, "unit": "g", "trap": "别把3.3g蛋白质误当鲜奶量；折合须再除以鲜奶蛋白质含量。", "mnemonic": "奶折奶，比蛋白"}, "theory-single-787": {"cat": "reverse-grams", "point": "按蛋白质分配比反推鸡蛋用量（含可食部换算）", "formula": "鸡蛋蛋白质 = 副食蛋白质 × 鸡蛋占比；可食部重 = 蛋白质 ÷ (蛋白质含量/100)；带壳重 = 可食部重 ÷ 可食部%", "given": "午餐副食蛋白质17g；猪瘦肉∶鸡蛋蛋白质比约1∶2；鸡蛋蛋白质13.3g/100g，可食部87%", "sub": "17×2/3 ÷ 0.133 ÷ 0.87", "steps": "①鸡蛋蛋白质=17×2/(1+2)≈11.33g；②鸡蛋可食部重=11.33÷13.3×100≈85.2g；③带壳重=85.2÷87%≈97.9g≈98g。", "result": "98g", "resultNum": 98, "unit": "g", "trap": "比值1∶2中鸡蛋占2/3不是1/2；最后须除以可食部87%还原带壳重。", "mnemonic": "先分蛋白，再除含量，最后还原可食部"}, "skills-153": {"cat": "bmi", "point": "用BMI判定产后体重状态", "formula": "BMI = 体重(kg) ÷ 身高(m)²；成人24≤BMI<28为超重", "given": "身高156cm，现体重63kg（孕前58kg、分娩前68kg为干扰项）", "sub": "63 ÷ 1.56²", "steps": "①身高1.56m，1.56²=2.4336；②BMI=63÷2.4336≈25.9；③25.9在24–28之间，属超重。", "result": "BMI≈25.9，超重", "resultNum": 25.9, "unit": "kg/m²", "trap": "用现在体重63kg算，不要误用孕前58kg或分娩前68kg；身高须换算成米。", "mnemonic": "体重除以身高方，24超重28胖"}, "skills-171": {"cat": "detection-rate", "point": "超重率与肥胖率的计算（肥胖是超重的子集）", "formula": "肥胖率 = BMI≥28人数 ÷ 总人数；超重率 = (BMI≥24人数 − BMI≥28人数) ÷ 总人数", "given": "有效问卷3500份；BMI超过24者970人，其中超过28者270人", "sub": "(970−270)÷3500；270÷3500", "steps": "①肥胖率=270÷3500≈7.71%；②超重人数=970−270=700人；③超重率=700÷3500=20.0%。", "result": "超重率20.0%，肥胖率7.71%", "resultNum": null, "unit": "%", "trap": "BMI>24的970人已包含270名肥胖者，算超重率必须先扣除，否则误得27.71%。", "mnemonic": "超重含肥胖，算前先扣除"}, "skills-189": {"cat": "milk-convert", "point": "奶粉按蛋白质含量折合成鲜奶量", "formula": "鲜奶量(g) = 奶粉量(g) × 奶粉蛋白质含量(g/100g) ÷ 鲜奶蛋白质含量(g/100g)", "given": "奶粉500g，每100g蛋白质22g；每100g鲜奶蛋白质3g", "sub": "500 × 22 ÷ 3", "steps": "①500g奶粉含蛋白质500×22/100=110g；②折合鲜奶110÷3×100≈3666.7g≈3667g。", "result": "3667g", "resultNum": 3667, "unit": "g", "trap": "110g是蛋白质的量不是鲜奶量；结果3666.7四舍五入为3667。", "mnemonic": "奶折奶，比蛋白"}, "skills-228": {"cat": "energy-ratio", "point": "蛋白质供能比的计算", "formula": "蛋白质供能比 = 蛋白质(g)×4 ÷ [蛋白质×4 + 脂肪×9 + 碳水化合物×4] ×100%", "given": "蛋白质42.6g、脂肪63g、碳水化合物218.4g", "sub": "42.6×4 ÷ (42.6×4 + 63×9 + 218.4×4)", "steps": "①蛋白质供能42.6×4=170.4kcal；②总能量=170.4+567+873.6=1611.0kcal；③供能比=170.4÷1611.0×100%≈10.6%。", "result": "10.6%", "resultNum": 10.6, "unit": "%", "trap": "分母是三大营养素总能量而非食物总重量；系数蛋白/碳水4、脂肪9别记反。", "mnemonic": "蛋白碳水四，脂肪九"}, "skills-245": {"cat": "pregnancy-gain", "point": "先算孕前BMI定档，再查孕期增重推荐范围", "formula": "孕前BMI = 孕前体重(kg) ÷ 身高(m)²；按BMI分档查增重范围（超重档孕期总增重7–11kg，孕早期0–2kg）", "given": "孕前体重60kg，身高158cm，孕8周（孕早期）", "sub": "60 ÷ 1.58²", "steps": "①BMI=60÷2.4964≈24.0（24.03）；②24≤BMI<28属超重档；③超重档孕早期增重0–2kg、孕期总增重7–11kg，选B。注：原解析写8–14kg为正常档数值，与选项B矛盾，属解析错误。", "result": "孕早期0–2kg，孕期总增重7–11kg", "resultNum": null, "unit": "kg", "trap": "BMI 24.03已越过24界值属超重档，不能按正常档8–14kg选D；界值附近须算准小数。", "mnemonic": "先算BMI定档，再查增重表"}, "skills-276": {"cat": "per-capita", "point": "动物性食物铁总量及人均摄入量", "formula": "某食物铁(mg) = 摄入量(g) × 可食部% × 铁含量(mg/100g) ÷ 100；人均量 = 总量 ÷ 人数", "given": "20人；猪肉1.25kg（可食部100%，铁3mg/100g）；鸡蛋250g（可食部87%，铁1.6mg/100g）", "sub": "(1250×3÷100 + 250×87%×1.6÷100) ÷ 20", "steps": "①猪肉铁=1250×3/100=37.5mg；②鸡蛋铁=250×0.87×1.6/100≈3.48mg；③动物性食物铁合计≈40.98mg；④人均=40.98÷20≈2.05mg。", "result": "2.05mg", "resultNum": 2.05, "unit": "mg", "trap": "鸡蛋须先乘可食部87%；面粉、白菜的铁不算“动物性食物”；最后除以20人。", "mnemonic": "可食部先乘，含量再算，人均除人数"}, "skills-281": {"cat": "exercise-energy", "point": "用MET值计算运动能量消耗", "formula": "运动能耗(kcal) = MET值 × 体重(kg) × 运动时间(h) × 次数（1MET≈1kcal/(kg·h)）", "given": "体重88kg；快走MET=4；每次30分钟（0.5h），每周5次", "sub": "4 × 88 × 0.5 × 5", "steps": "①每次能耗=4×88×0.5=176kcal；②每周5次=176×5=880kcal。", "result": "880kcal", "resultNum": 880, "unit": "kcal", "trap": "30分钟须换算为0.5小时；本题按MET×体重×时间的总能耗计（若扣静息代谢的净能耗约为660kcal，非本题口径）。", "mnemonic": "MET乘体重再乘时"}, "skills-291": {"cat": "inq", "point": "营养质量指数INQ的计算与判定", "formula": "INQ = (食物中某营养素含量 ÷ 该营养素RNI) ÷ (食物能量 ÷ 能量需要量)；INQ≥1为营养素密度高于能量密度", "given": "清蒸鲈鱼可食部100g：能量100kcal，钙50mg；命题预设参考值钙RNI 800mg/d、能量2100kcal/d（题干未明示）", "sub": "(50÷800) ÷ (100÷2100)", "steps": "①钙密度比=50÷800=0.0625；②能量密度比=100÷2100≈0.0476；③INQ=0.0625÷0.0476≈1.31；④INQ>1，钙营养密度高于能量密度，属补钙合格食物。注：若改用2023版哺乳期参考值（钙1000mg/d、低强度EER约2200kcal/d），INQ≈1.10，选项中无对应值，本题参考口径未在题干明示。", "result": "INQ=1.31，补钙合格食物", "resultNum": 1.31, "unit": "", "trap": "INQ是两个密度比相除，不能只看钙含量50mg就判含钙不高；须先声明参考人群的RNI与能量需要量。", "mnemonic": "营养密度比能量，≥1合格"}, "skills-307": {"cat": "bmi", "point": "学龄儿童BMI计算与营养状态判定", "formula": "BMI = 体重(kg) ÷ 身高(m)²；儿童按《中国学龄儿童BMI标准》年龄性别界值判定", "given": "10岁男童，身高140cm，体重45kg", "sub": "45 ÷ 1.40²", "steps": "①BMI=45÷1.96≈22.96（选项记22.9为截尾）；②对照10岁男童界值，22.96已达肥胖界值，属肥胖。", "result": "BMI≈22.96，肥胖", "resultNum": 22.96, "unit": "kg/m²", "trap": "儿童不能套用成人24/28界值，须查年龄性别标准；身高换算成米。", "mnemonic": "儿童BMI查年龄表"}, "skills-311": {"cat": "food-content", "point": "午餐各食物脂肪量加总（含由主食碳水占比反推软饭量）", "formula": "食物脂肪(g) = 用量(g) × 可食部% × 脂肪含量(g/100g) ÷ 100；主食量 = 主食碳水 ÷ (碳水含量/100)", "given": "午餐目标：能量300kcal、脂肪10g、碳水41.3g，主食碳水占午餐总碳水80%；炒鸡蛋50g(可食部87%，脂肪8.6/100g)，西兰花30g(83%，0.6/100g)，花生油5g(100%，99.9/100g)，软饭大米碳水77/100g、脂肪1.8/100g", "sub": "41.3×80%÷0.77×1.8÷100 + 50×87%×8.6÷100 + 30×83%×0.6÷100 + 5×99.9÷100", "steps": "①主食碳水=41.3×80%=33.04g，软饭大米量=33.04÷0.77≈42.9g，脂肪≈42.9×1.8/100≈0.77g；②鸡蛋脂肪=50×0.87×8.6/100≈3.74g；③西兰花脂肪=30×0.83×0.6/100≈0.15g；④花生油脂肪=5×99.9/100≈5.00g；⑤合计≈9.7g，与目标10g基本一致，无需调整。", "result": "实际脂肪约9.7g，与目标量一致", "resultNum": 9.7, "unit": "g", "trap": "软饭量须由主食碳水占比反推，不能漏算饭中脂肪；鸡蛋、西兰花须乘可食部。", "mnemonic": "逐样乘可食部，加总比目标"}, "ppt-review-58": {"cat": "soy-convert", "point": "豆制品按蛋白质含量折合成大豆量", "formula": "大豆量(g) = 豆制品量(g) × 豆制品蛋白质含量(g/100g) ÷ 大豆蛋白质含量(g/100g)", "given": "豆奶粉500g，每100g蛋白质27.4g；题干在“每百”处截断，按食物成分表黄豆蛋白质35.1g/100g补齐（按35g计结果391g）", "sub": "500 × 27.4 ÷ 35.1", "steps": "①500g豆奶粉含蛋白质500×27.4/100=137g；②折合大豆137÷35.1×100≈390g（按35g/100g计约391g，选项390为约数）。", "result": "390g", "resultNum": 390, "unit": "g", "trap": "折合基准是大豆蛋白质含量（约35g/100g），不要误用鲜奶的3g/100g。", "mnemonic": "豆折豆，比蛋白"}, "theory-single-64": {"cat": "person-days", "point": "食堂总人日数按各餐就餐人数乘餐次比折算求和", "formula": "总人日数 = 早餐人数×早餐餐次比 + 午餐人数×午餐餐次比 + 晚餐人数×晚餐餐次比", "given": "早餐40人、午餐50人、晚餐30人；餐次比早30%、午40%、晚30%", "sub": "40×30%+50×40%+30×30%", "steps": "早餐折合40×30%=12人日；午餐折合50×40%=20人日；晚餐折合30×30%=9人日；合计12+20+9=41人日。", "result": "41", "resultNum": 41, "unit": "人日", "trap": "人日数不是三餐人数简单相加，必须先乘各自餐次比再求和。", "mnemonic": "人数乘餐比，三餐再相加"}, "theory-single-82": {"cat": "energy", "point": "三大产能营养素克数乘能量折算系数求全天总能量", "formula": "总能量(kcal) = 蛋白质(g)×4 + 脂肪(g)×9 + 碳水化合物(g)×4", "given": "蛋白质50.6g、脂肪65.0g、碳水化合物220.3g", "sub": "50.6×4+65.0×9+220.3×4", "steps": "蛋白质供能50.6×4=202.4kcal；脂肪供能65.0×9=585kcal；碳水供能220.3×4=881.2kcal；合计202.4+585+881.2=1668.6kcal≈1669kcal。", "result": "1669kcal", "resultNum": 1669, "unit": "kcal", "trap": "脂肪系数是9不是4，算完按选项精度四舍五入到整数。", "mnemonic": "蛋白碳水四，脂肪九"}, "theory-single-145": {"cat": "soy-convert", "point": "由产品蛋白质总量按大豆蛋白质含量折合所需大豆量", "formula": "所需大豆量(g) = 产品蛋白质总量(g) ÷ 每100g大豆蛋白质含量(g) ×100", "given": "产品每100g含蛋白质27.4g，产品总量500g；每100g黄豆含蛋白质35.1g", "sub": "27.4×5÷35.1×100", "steps": "500g产品含蛋白质27.4×(500÷100)=137g；折合大豆137÷35.1×100≈390.3g≈390g。", "result": "390g", "resultNum": 390, "unit": "g", "trap": "先把500g产品的蛋白质总量算出，再除以大豆的蛋白质密度，不要直接用27.4去除。", "mnemonic": "先算总蛋白，再除豆蛋白"}, "theory-single-163": {"cat": "reverse-grams", "point": "由总能量和脂肪供能比范围反推每日脂肪克数范围", "formula": "脂肪克数(g) = 总能量(kcal) × 脂肪供能比 ÷ 9", "given": "每日能量2150kcal；成人脂肪供能比20%~30%", "sub": "2150×20%÷9 ~ 2150×30%÷9", "steps": "下限：2150×20%=430kcal，430÷9≈47.8g≈48g；上限：2150×30%=645kcal，645÷9≈71.7g≈72g；故每日脂肪48~72g。", "result": "48~72g", "resultNum": null, "unit": "g", "trap": "供能比是范围，上下限都要算；除数用脂肪系数9，不要误除4。", "mnemonic": "能量乘占比，再除以九"}, "theory-single-209": {"cat": "food-content", "point": "食物可食部重量乘营养素含量百分比求营养素摄入量", "formula": "蛋白质摄入量(g) = 食物重量(g) × 可食部比例 × 蛋白质含量比例", "given": "鸡蛋60g；可食部88%；蛋白质含量13.3%", "sub": "60×88%×13.3%", "steps": "可食部重量60×88%=52.8g；蛋白质52.8×13.3%=7.0224g≈7g。", "result": "7g", "resultNum": 7, "unit": "g", "trap": "必须先乘可食部88%再乘蛋白质含量，直接60×13.3%会高估。", "mnemonic": "先去壳留可食，再乘含量"}, "theory-single-282": {"cat": "reverse-grams", "point": "由每日能量需要量和脂肪供能比反推脂肪适宜摄入范围", "formula": "脂肪克数(g) = 总能量(kcal) × 脂肪供能比 ÷ 9", "given": "每日能量需要2550kcal；脂肪供能比20%~30%", "sub": "2550×20%÷9 ~ 2550×30%÷9", "steps": "下限：2550×20%=510kcal，510÷9≈56.7g；上限：2550×30%=765kcal，765÷9=85g；适宜范围约56.7~85g，与选项56~85g一致（下限取整口径略差，不影响选项）。", "result": "56~85g", "resultNum": null, "unit": "g", "trap": "下限56.7g与选项56g只是取整口径差异，范围主体一致，不要误判为其他区间。", "mnemonic": "能量乘占比，再除以九"}, "theory-single-667": {"cat": "energy", "point": "按谷类三大营养素大致构成估算100g大米能量并选最接近区间", "formula": "能量(kcal) = 蛋白质(g)×4 + 脂肪(g)×9 + 碳水化合物(g)×4", "given": "每100g大米约含碳水化合物70g、蛋白质10g、脂肪1g（谷类构成估算口径）；交换份口径谷物25g≈90kcal", "sub": "70×4+10×4+1×9", "steps": "碳水供能70×4=280kcal；蛋白质供能10×4=40kcal；脂肪供能1×9=9kcal；合计280+40+9=329kcal，落在320-350区间；交换份验算100÷25×90=360kcal为粗估，仍最接近该区间。", "result": "约329kcal，选320-350", "resultNum": null, "unit": "kcal", "trap": "交换份360kcal是粗估值，本题选最接近区间，不要把粗估当精确值去选380-420。", "mnemonic": "谷物七成碳水，能量三百三"}, "theory-single-736": {"cat": "reverse-grams", "point": "由总能量和碳水化合物供能比反推碳水化合物克数", "formula": "碳水化合物克数(g) = 总能量(kcal) × 碳水供能比 ÷ 4", "given": "每日能量需要2100kcal；碳水化合物供能比60%", "sub": "2100×60%÷4", "steps": "碳水供能量2100×60%=1260kcal；克数1260÷4=315g。", "result": "315g", "resultNum": 315, "unit": "g", "trap": "碳水化合物系数是4，勿与脂肪9混淆；先算供能量再换克数。", "mnemonic": "能量乘占比，再除以四"}, "theory-single-792": {"cat": "aa-score", "point": "氨基酸评分逐项计算并取最低者为第一限制氨基酸", "formula": "氨基酸评分 = 混合蛋白质中该氨基酸含量 ÷ FAO/WHO标准含量 ×100；评分最低者为第一限制氨基酸", "given": "标准(mg/g蛋白质)：赖氨酸55、含硫氨基酸35、苏氨酸40；混合后：赖氨酸51、含硫氨基酸32、苏氨酸35", "sub": "51÷55×100；32÷35×100；35÷40×100", "steps": "赖氨酸评分51÷55×100≈92.7≈93；含硫氨基酸评分32÷35×100≈91.4≈91；苏氨酸评分35÷40×100=87.5≈88；最低为苏氨酸88，故第一限制氨基酸是苏氨酸，评分88。", "result": "苏氨酸，88", "resultNum": 88, "unit": "", "trap": "三项都要算再比大小，只看含量差或只算一项容易误判第一限制氨基酸。", "mnemonic": "逐项除标准，最低是限制"}, "theory-single-833": {"cat": "energy-ratio", "point": "三餐供能分别除以全天总供能求三餐供能比", "formula": "某餐供能比 = 该餐供能(kcal) ÷ 三餐总供能(kcal) ×100%", "given": "早餐450kcal、午餐720kcal、晚餐630kcal", "sub": "450÷1800；720÷1800；630÷1800", "steps": "总供能450+720+630=1800kcal；早餐450÷1800=25%；午餐720÷1800=40%；晚餐630÷1800=35%；三餐比25%：40%：35%。", "result": "25%：40%：35%", "resultNum": null, "unit": "%", "trap": "分母是三餐总和1800，不是某一餐或推荐能量；三项相加应为100%可自检。", "mnemonic": "先加总，再逐餐除"}, "skills-4": {"cat": "bmi", "point": "计算BMI并结合腰围判断肥胖类型与心脑血管风险", "formula": "BMI = 体重(kg) ÷ 身高(m)²；中国成人BMI≥28为肥胖；男性腰围≥90cm为中心性肥胖", "given": "男30岁，身高172cm(1.72m)，体重85kg，腰围97cm", "sub": "85÷1.72²", "steps": "BMI=85÷(1.72×1.72)=85÷2.9584≈28.7，≥28达到肥胖标准，故A“超重”错、C对；腰围97cm≥90cm属中心性肥胖，B对；中心性肥胖增加心脑血管疾病风险，D对。", "result": "BMI≈28.7，肥胖且中心性肥胖（B、C、D）", "resultNum": null, "unit": "kg/m²", "trap": "身高要换算成米再平方；BMI28.7已是肥胖不是超重，腰围另判中心性肥胖。", "mnemonic": "体重除身高平方，腰围九十看中心"}, "skills-12": {"cat": "person-days", "point": "个人人日数按实际进食餐次的餐次比相加", "formula": "个人人日数 = 实际进食各餐餐次比之和", "given": "餐次比早20%、午40%、晚40%；当天只吃早餐和中餐，未吃晚餐", "sub": "20%+40%", "steps": "早餐计0.2人日，中餐计0.4人日，晚餐未吃计0；合计0.2+0.4=0.6人日。", "result": "0.6", "resultNum": 0.6, "unit": "人日", "trap": "未吃的晚餐不计入，不能按完整一天记1.0人日。", "mnemonic": "吃了哪餐，加哪餐比"}, "skills-104": {"cat": "bmi", "point": "先算BMI判定肥胖，再据此确定控能、蔬菜量与限制碳水供能比的膳食原则", "formula": "BMI = 体重(kg) ÷ 身高(m)²；中国成人BMI≥28为肥胖", "given": "成年男性，身高160cm(1.60m)，体重80kg", "sub": "80÷1.60²", "steps": "BMI=80÷2.56=31.25≈31.3，属肥胖；故应控制总能量并结合身体活动控制体重（A对），蔬菜保持约500g/天（C对），适当限制碳水化合物供能比例（D对）；水果并非一律禁甜，B错。", "result": "BMI≈31.3，肥胖（A、C、D）", "resultNum": null, "unit": "kg/m²", "trap": "先算BMI定性再选原则；肥胖不等于禁一切甜水果，B属过度限制。", "mnemonic": "先算BMI，再定控能原则"}, "skills-123": {"cat": "bmi", "point": "用孕前体重计算BMI并按中国成人标准分类孕期体重", "formula": "BMI = 孕前体重(kg) ÷ 身高(m)²；正常范围18.5~23.9", "given": "身高163cm(1.63m)，孕前体重62kg，孕12周", "sub": "62÷1.63²", "steps": "BMI=62÷2.6569≈23.3，落在18.5~23.9正常范围内，故孕期体重属于正常。", "result": "BMI≈23.3，正常", "resultNum": 23.3, "unit": "kg/m²", "trap": "孕期体重分类用孕前体重算BMI，题干未给孕12周现体重，不要自行估算现体重。", "mnemonic": "孕前体重算BMI，二三点三属正常"}, "skills-154": {"cat": "other-calc", "point": "哺乳期能量推荐等于同活动水平非孕女性EER加哺乳期额外增量", "formula": "哺乳期EER(kcal/d) = 非孕女性EER(kcal/d) + 哺乳期增量400kcal/d", "given": "26岁女性，活动强度低水平（轻体力），母乳喂养；轻体力成年女性EER约1700kcal/d", "sub": "1700+400", "steps": "轻体力成年女性基础EER取1700kcal/d；哺乳期每日额外增加400kcal；合计1700+400=2100kcal/d。", "result": "2100kcal/天", "resultNum": 2100, "unit": "kcal/天", "trap": "哺乳期增量是400kcal/d，不要套用孕中晚期增量；活动低水平按轻体力查基础值。", "mnemonic": "乳母能量，基础加四百"}, "skills-176": {"cat": "ffq", "point": "食物频率法平均每日摄入量等于频率乘每次量再除以天数", "formula": "平均每日摄入量(g/d) = 食用频率(次/周) × 平均每次食用量(g) ÷ 7", "given": "猪肉食用频率2次/周（题干表格截断，次数见原解析公式），平均每次1两=50g", "sub": "2×50÷7", "steps": "每周摄入量2×50=100g；平均每日100÷7≈14.3g≈14g。", "result": "约14g/天", "resultNum": 14, "unit": "g", "trap": "1两要先换算为50g；周频率必须除以7折成每日量。", "mnemonic": "频率乘次量，再除以七"}, "skills-214": {"cat": "reverse-grams", "point": "由儿童一日能量需要量按宏量营养素供能比范围反推各营养素克数并核对选项", "formula": "营养素克数(g) = 总能量(kcal) × 供能比 ÷ 能量系数（蛋白质/碳水4、脂肪9）", "given": "6岁男孩一日能量需要1600kcal；供能比蛋白质10%~20%、脂肪20%~30%、碳水化合物50%~65%", "sub": "蛋白1600×10%÷4~1600×20%÷4；脂肪1600×20%÷9~1600×30%÷9；碳水1600×50%÷4~1600×65%÷4", "steps": "蛋白质范围40~80g，30g低于下限，A错；脂肪范围约35.6~53.3g，约50g在内，C对；碳水范围200~260g，约250g在内，D对；蔬菜提供维生素、矿物质、膳食纤维及少量蛋白质，不能缺席，B错。", "result": "脂肪约50g、碳水约250g（C、D）", "resultNum": null, "unit": "g", "trap": "三项都要用范围核对，30g蛋白质看似不少但低于供能比下限；蔬菜不可因“不供能”被删去。", "mnemonic": "能量定总量，占比定克数"}, "skills-225": {"cat": "other-calc", "point": "按食物类别归类后汇总谷类食物摄入量", "formula": "谷类摄入量(g) = 面粉 + 大米 + 小米等谷类食物重量之和", "given": "面粉100g、大米120g、小米100g；另有鸡蛋60g、芹菜300g、五花肉50g、豆腐80g、香菇100g、小油菜100g（非谷类）", "sub": "100+120+100", "steps": "谷类包括面粉100g、大米120g、小米100g，合计320g；鸡蛋、豆腐、蔬菜、肉类不计入谷类。", "result": "320g", "resultNum": 320, "unit": "g", "trap": "豆腐是豆制品不是谷类，香菇芹菜等蔬菜也不能计入谷类总量。", "mnemonic": "面米小米算谷类，豆菜肉蛋不算"}, "skills-229": {"cat": "energy-ratio", "point": "由三大营养素克数计算总能量与各供能比并对照推荐范围评价", "formula": "总能量 = 蛋白质×4+脂肪×9+碳水×4；某营养素供能比 = 该营养素供能 ÷ 总能量 ×100%", "given": "蛋白质42.6g、脂肪63g、碳水化合物218.4g；推荐蛋白质10%~20%、脂肪20%~30%、碳水50%~65%", "sub": "42.6×4=170.4；63×9=567；218.4×4=873.6；总能量1611", "steps": "总能量170.4+567+873.6=1611kcal；蛋白质供能比170.4÷1611≈10.6%，达标B对；脂肪供能比567÷1611≈35.2%，高于30%属超标，A称“未达到（不足）”方向错误；碳水供能比873.6÷1611≈54.2%，达标C对；可适当增加蛋白质和碳水、相对减少脂肪，D对。", "result": "蛋白10.6%、脂肪35.2%、碳水54.2%（B、C、D）", "resultNum": null, "unit": "%", "trap": "脂肪35.2%是超标不是不足，A错在方向；三项供能比相加应为100%可自检。", "mnemonic": "先算总能量，再逐项除"}, "skills-246": {"cat": "food-content", "point": "按食物交换份折算各食物蛋白质并计算动物蛋白与植物蛋白之比", "formula": "某食物蛋白质(g) = 摄入量 ÷ 每份量 × 每份蛋白质含量；动植物蛋白比 = 动物蛋白总量 ÷ 植物蛋白总量", "given": "猪肉50g(每份50g,蛋白8g)、对虾150g(每份115g,蛋白15.8g)、豆腐干50g(每份90g,蛋白8.5g)、大米黑米206g(每份25g,蛋白2.5g)、红小豆10g(每份25g,蛋白5.5g)、全脂酸奶200g(每份100g,蛋白2.8g)、蔬菜432g(每份250g,蛋白4.5g)、水果165g(每份150g,蛋白1g)", "sub": "动物：8+150÷115×15.8+200÷100×2.8；植物：50÷90×8.5+206÷25×2.5+10÷25×5.5+432÷250×4.5+165÷150×1", "steps": "动物蛋白：猪肉8g+对虾约20.6g+酸奶5.6g≈34.2g；植物蛋白：豆腐干约4.7g+大米黑米20.6g+红小豆2.2g+蔬菜约7.8g+水果1.1g≈36.4g；比值34.2÷36.4≈0.94≈0.9。", "result": "0.9", "resultNum": 0.9, "unit": "", "trap": "酸奶属动物蛋白、豆腐干和红小豆属植物蛋白，分类错一位比值全错；每项先折份数再乘蛋白。", "mnemonic": "先折份算蛋白，动植分开再相比"}, "skills-277": {"cat": "energy", "point": "由食用油用量和每100g能量值计算植物油供能", "formula": "植物油供能(kcal) = 豆油用量(g) ÷ 100 × 每100g豆油能量(kcal)", "given": "豆油250g；成分表大豆油每100g能量899kcal", "sub": "250÷100×899", "steps": "250g豆油含2.5个100g单位；供能2.5×899=2247.5kcal。", "result": "2247.5kcal", "resultNum": 2247.5, "unit": "kcal", "trap": "成分表数值是每100g的量，必须先除以100再乘用量，不要把250直接乘899。", "mnemonic": "用量除百，再乘表值"}, "skills-300": {"cat": "pregnancy-gain", "point": "计算孕前BMI定增重类别，再核对孕24周累计增重是否在推荐范围", "formula": "孕前BMI = 孕前体重(kg) ÷ 身高(m)²；正常BMI孕中晚期增重约0.35~0.5kg/周", "given": "身高165cm(1.65m)，孕前体重55kg，孕24周已增重6kg", "sub": "55÷1.65²", "steps": "孕前BMI=55÷2.7225≈20.2，属正常；正常BMI孕早期增重约1~2kg，孕中晚期每周约0.35~0.5kg，至24周累计约5~7.5kg；实际增重6kg在范围内，故体重增长合理。", "result": "合理（孕前BMI≈20.2，24周增重6kg）", "resultNum": null, "unit": "kg", "trap": "血红蛋白105g/L偏低提示贫血风险需另行处理，但不改变增重是否合理的结论；增重判断先定BMI类别。", "mnemonic": "先定BMI类，再看周增重"}, "skills-308": {"cat": "energy-ratio", "point": "由一日能量与三大营养素克数计算供能比并结合三餐分配判断膳食问题", "formula": "某营养素供能比 = 该营养素克数×能量系数 ÷ 总能量 ×100%（蛋白质/碳水4、脂肪9）", "given": "能量2100kcal、蛋白质73.5g、脂肪93.3g、碳水化合物241.5g；不吃早餐，加餐薯片、可乐、炸鸡块", "sub": "73.5×4÷2100；93.3×9÷2100；241.5×4÷2100", "steps": "蛋白质供能比294÷2100=14.0%，正常；脂肪供能比839.7÷2100≈40.0%，高于30%上限，脂肪摄入高A对；碳水供能比966÷2100=46.0%，不高B错；蛋白质14%不高C错；无早餐且加餐油炸食品，三餐分配不合理D对。", "result": "脂肪供能比约40%（A、D）", "resultNum": null, "unit": "%", "trap": "碳水46%是偏低不是偏高；三餐分配问题来自食谱结构，不能只看供能比。", "mnemonic": "供能比看高低，三餐看分配"}, "ppt-review-9": {"cat": "energy", "point": "三大产能营养素克数乘能量折算系数求全天总能量", "formula": "总能量(kcal) = 蛋白质(g)×4 + 脂肪(g)×9 + 碳水化合物(g)×4", "given": "蛋白质50.6g、脂肪65.0g、碳水化合物220.3g", "sub": "50.6×4+65.0×9+220.3×4", "steps": "蛋白质供能202.4kcal，脂肪供能585kcal，碳水供能881.2kcal；合计1668.6kcal≈1669kcal。", "result": "1669kcal", "resultNum": 1669, "unit": "kcal", "trap": "与theory-single-82为同题复现，系数仍是蛋白4、脂肪9、碳水4。", "mnemonic": "蛋白碳水四，脂肪九"}, "ppt-review-121": {"cat": "food-content", "point": "鸡蛋与牛奶蛋白质分别按重量乘蛋白质含量后求和（题干截断，按选项与答案反推完整条件）", "formula": "蛋白质摄入量(g) = 鸡蛋重量×鸡蛋蛋白质含量 + 牛奶重量×牛奶蛋白质含量", "given": "题干在“牛”字处截断；按选项与正确答案反推：鸡蛋60g、蛋白质13%，牛奶300g、蛋白质3%", "sub": "60×13%+300×3%", "steps": "鸡蛋蛋白质60×13%=7.8g；牛奶蛋白质300×3%=9.0g；合计7.8+9.0=16.8g。本题口径未再乘鸡蛋可食部（若乘88%得约15.9g，无对应选项），故按整蛋重量×13%计。", "result": "16.8g", "resultNum": 16.8, "unit": "g", "trap": "题干截断缺摄入量，须以原题完整条件为准复核；勿把7.8g（仅鸡蛋）误选为总和。", "mnemonic": "蛋奶分开算，再相加"}, "theory-single-65": {"cat": "protein-nitrogen", "point": "由含氮量折算蛋白质含量", "formula": "蛋白质(g) = 氮(g) × 6.25（蛋白质平均含氮16%，100÷16=6.25）", "given": "食物含氮4g", "sub": "4×6.25", "steps": "①蛋白质平均含氮量约16%，折算系数=100÷16=6.25；②蛋白质=4×6.25=25g。", "result": "25g", "resultNum": 25, "unit": "g", "trap": "不要误用16%直接乘4（那是反向换算），氮→蛋白质乘6.25。", "mnemonic": "氮乘六点二五得蛋白"}, "theory-single-97": {"cat": "milk-convert", "point": "按蛋白质含量把奶粉折合为鲜奶量", "formula": "折合鲜奶量(g) = 奶粉蛋白质总量 ÷ 鲜奶每100g蛋白质含量 ×100", "given": "奶粉每100g含蛋白质22g，共500g；鲜奶每100g含蛋白质3g", "sub": "22×5÷3×100", "steps": "①500g奶粉含蛋白质=22×(500÷100)=110g；②折合鲜奶=110÷3×100≈3666.7g，取3667g。", "result": "3667g", "resultNum": 3667, "unit": "g", "trap": "先算奶粉的蛋白质总量，再除以鲜奶的蛋白质密度，别直接用500g除。", "mnemonic": "先算蛋白总量，再除密度"}, "theory-single-348": {"cat": "soy-convert", "point": "按蛋白质含量把豆奶粉折合为大豆量", "formula": "折合大豆量(g) = 豆奶粉蛋白质总量 ÷ 黄豆每100g蛋白质含量 ×100", "given": "豆奶粉每100g含蛋白质27.4g，共500g；黄豆每100g含蛋白质35.1g", "sub": "27.4×5÷35.1×100", "steps": "①500g豆奶粉含蛋白质=27.4×5=137g；②折合大豆=137÷35.1×100≈390.3g，取390g。", "result": "390g", "resultNum": 390, "unit": "g", "trap": "折合的桥梁是蛋白质总量，两个含量都按每100g口径对齐。", "mnemonic": "蛋白总量作桥梁"}, "theory-single-532": {"cat": "soy-convert", "point": "按蛋白质含量把豆奶粉折合为大豆量", "formula": "折合大豆量(g) = 豆奶粉蛋白质总量 ÷ 黄豆每100g蛋白质含量 ×100", "given": "豆奶粉每100g含蛋白质27.4g，共500g；黄豆每100g含蛋白质35.1g", "sub": "27.4×5÷35.1×100", "steps": "①500g豆奶粉含蛋白质=27.4×5=137g；②折合大豆=137÷35.1×100≈390.3g，取390g。", "result": "390g", "resultNum": 390, "unit": "g", "trap": "与348题同型，注意选项顺序不同（390在B项）。", "mnemonic": "蛋白总量作桥梁"}, "theory-single-706": {"cat": "energy-ratio", "point": "由三大营养素摄入量计算各自供能比", "formula": "总能量 = 蛋白质×4 + 脂肪×9 + 碳水化合物×4；某营养素供能比 = 该营养素能量 ÷ 总能量 ×100%", "given": "蛋白质50.6g、脂肪65.0g、碳水化合物220.3g", "sub": "(50.6×4, 65×9, 220.3×4) ÷ 1668.6", "steps": "①蛋白质能量=50.6×4=202.4kcal；②脂肪能量=65.0×9=585kcal；③碳水能量=220.3×4=881.2kcal；④总能量=202.4+585+881.2=1668.6kcal；⑤供能比：蛋白质202.4÷1668.6≈12.1%，脂肪585÷1668.6≈35.1%，碳水881.2÷1668.6≈52.8%。", "result": "蛋白质12.1%、脂肪35.1%、碳水化合物52.8%", "resultNum": null, "unit": "%", "trap": "供能比用能量比不用克数比，脂肪系数9最容易漏乘。", "mnemonic": "蛋白碳水四，脂肪九"}, "theory-single-798": {"cat": "other-calc", "point": "按达标界值逐项评价食谱并计数需调整项", "formula": "逐项比较：能量、蛋白质、维生素A、钙达推荐量90%及以上为达标；优质蛋白占总蛋白30%及以上为达标；不达标项数即需调整项数", "given": "能量98%、蛋白质95%、优质蛋白占总蛋白23%、维生素A72%、钙68%", "sub": "98、95与90比较；23与30比较；72、68与90比较", "steps": "①能量98%≥90%达标；②蛋白质95%≥90%达标；③优质蛋白23%<30%不达标；④维生素A72%<90%不达标；⑤钙68%<90%不达标；⑥不达标共3项。", "result": "3项", "resultNum": 3, "unit": "项", "trap": "优质蛋白的界值是占总蛋白的比例（≥30%），不能套用90%达标线。", "mnemonic": "能量营养九十线，优质蛋白三成线"}, "skills-41": {"cat": "detection-rate", "point": "由BMI分级人数计算超重率", "formula": "超重率 = 超重人数 ÷ 调查总人数 ×100%；超重人数 = BMI>24人数 − BMI>28人数（肥胖）", "given": "共3500人；BMI超过24者970人；BMI超过28者270人", "sub": "(970−270)÷3500×100%", "steps": "①BMI>24含超重与肥胖，超重人数=970−270=700人；②超重率=700÷3500×100%=20.0%。", "result": "20.0%", "resultNum": 20.0, "unit": "%", "trap": "970人里包含270名肥胖者，直接用970除会误选肥胖率口径。", "mnemonic": "超24减超28，才是超重数"}, "skills-119": {"cat": "weighing", "point": "称重记账法计算食物实际消费量", "formula": "实际消费量 = (结存量 + 购进总量) − (废弃总量 + 剩余量)", "given": "结存100g、购进500g、废弃50g、剩余250g", "sub": "(100+500)−(50+250)", "steps": "①入户与购进合计=100+500=600g；②废弃与剩余合计=50+250=300g；③实际消费=600−300=300g。", "result": "300g", "resultNum": 300, "unit": "g", "trap": "废弃量要扣除，不能只算购进减剩余。", "mnemonic": "结存加购进，减废弃剩余"}, "skills-124": {"cat": "pregnancy-gain", "point": "先算孕前BMI再按分级确定孕期增重范围", "formula": "孕前BMI = 孕前体重(kg) ÷ 身高(m)²；按中国WS/T 801标准：BMI正常(18.5~23.9)孕期增重8.0~14.0kg", "given": "身高163cm、孕前体重62kg", "sub": "62÷1.63²", "steps": "①BMI=62÷2.6569≈23.3；②23.3在18.5~23.9正常范围内；③按中国标准正常体重孕妇孕期增重8.0~14.0kg，选B。（注：原解析写11.0~16.0kg系IOM口径，与所选B项不一致，答案B符合中国标准。）", "result": "8.0～14.0kg", "resultNum": null, "unit": "kg", "trap": "先算BMI定分级；注意中国标准与IOM口径不同，本题答案按中国标准。", "mnemonic": "先算BMI，再查增重表"}, "skills-155": {"cat": "food-content", "point": "按食物类别汇总一日谷类摄入量", "formula": "谷类摄入量 = 各餐谷类食物生重之和", "given": "早餐玉米面粉100g、午餐面粉50g、晚餐面粉60g", "sub": "100+50+60", "steps": "①谷类包括玉米面粉与面粉；②合计=100+50+60=210g；③豆浆、咸菜、酱菜、虾皮等不计入谷类。", "result": "210g", "resultNum": 210, "unit": "g", "trap": "只加谷类原料生重，豆浆和调味品不要误加。", "mnemonic": "认准谷类原料再相加"}, "skills-186": {"cat": "energy", "point": "由三大营养素摄入量计算总能量", "formula": "总能量(kcal) = 蛋白质(g)×4 + 脂肪(g)×9 + 碳水化合物(g)×4", "given": "蛋白质40g、脂肪40g、碳水化合物170g", "sub": "40×4+40×9+170×4", "steps": "①蛋白质能量=40×4=160kcal；②脂肪能量=40×9=360kcal；③碳水能量=170×4=680kcal；④总能量=160+360+680=1200kcal。", "result": "1200kcal", "resultNum": 1200, "unit": "kcal", "trap": "脂肪系数是9不是4，三项都要乘各自系数。", "mnemonic": "蛋白碳水四，脂肪九"}, "skills-201": {"cat": "ffq", "point": "食物频率法折算每日平均摄入量", "formula": "每日摄入量(g/d) = 食用频率(次/日) × 平均每次食用量(g)；按周/月/年频率须先折算为每日频率", "given": "题干称据食物频率法调查图计算，但本批次文本仅保留表头（食物名称、是否食用、次/日、次/周、次/月、次/年、平均每次食用量），牛羊肉的频率与每次食用量数值缺失", "sub": "频率×每次食用量（数值缺失，无法代入）", "steps": "①频率法公式为每日量=每日频率×每次食用量；②因图中牛羊肉的频率与每次食用量未随题干给出，无法复算出21g；③原答案D项21g暂按原题保留，待补图后复核。", "result": "21g（原答案，图数据缺失无法复算）", "resultNum": 21, "unit": "g", "trap": "周/月频率要先除以7或30折成日频率再乘每次量。", "mnemonic": "频率乘单量，先折日频", "dispute": true, "disputeNote": "争议（数据缺失）：本批次题干/背景未包含图中牛羊肉的食用频率与平均每次食用量，无法按FFQ公式复算验证原答案D项21g。未改原答案，待补齐图数据后复核。"}, "skills-219": {"cat": "bmi", "point": "计算BMI并查年龄别百分位表判断水平", "formula": "BMI = 体重(kg) ÷ 身高(m)²；再与同年龄性别BMI百分位数值对照定级", "given": "女童4岁3个月，身高105cm，体重14.9kg；该年龄P3=13.1、P15=13.6", "sub": "14.9÷1.05²", "steps": "①BMI=14.9÷1.1025≈13.5；②查表4岁3个月：P3=13.1、P15=13.6；③13.5介于P3与P15之间，属中下水平，选D。", "result": "BMI约13.5，中下水平", "resultNum": 13.5, "unit": "kg/m²", "trap": "身高要换成米再平方，且必须查同年龄行，不要跨行看。", "mnemonic": "体重除以身高平方，再查同龄行"}, "skills-226": {"cat": "food-content", "point": "按食物类别汇总动物性食物摄入量", "formula": "动物性食物摄入量 = 各动物性食物重量之和", "given": "鸡蛋60g、五花肉50g；豆腐80g（豆制品）", "sub": "60+50", "steps": "①动物性食物为鸡蛋与五花肉；②合计=60+50=110g；③豆腐是豆制品，不计入动物性食物。", "result": "110g", "resultNum": 110, "unit": "g", "trap": "豆腐虽富含蛋白但属豆制品，别计入动物性食物。", "mnemonic": "蛋肉算动物，豆腐算豆类"}, "skills-255": {"cat": "pregnancy-gain", "point": "先算孕前BMI再按分级确定孕期增重范围", "formula": "孕前BMI = 孕前体重(kg) ÷ 身高(m)²；BMI正常(18.5~23.9)孕期总增重8~14kg（中国标准）", "given": "身高160cm、孕前体重52kg", "sub": "52÷1.6²", "steps": "①BMI=52÷2.56≈20.3；②20.3在18.5~23.9正常范围内；③孕期总增重推荐8~14kg，选D。", "result": "孕前体重正常，孕期总增重8~14kg", "resultNum": null, "unit": "kg", "trap": "选项C的12.5~18kg是低体重孕妇口径，先定分级再选范围。", "mnemonic": "先算BMI，再查增重表"}, "skills-278": {"cat": "per-capita", "point": "按可食部与成分表计算人均维生素C摄入量", "formula": "人均摄入量 = Σ[食物量(g)×可食部%×每100g营养素含量÷100] ÷ 就餐人数", "given": "晚餐20人；白菜5kg，可食部89%，维生素C 37.5mg/100g；面粉、猪肉、鸡蛋、豆油维生素C为0或未检出", "sub": "5000×89%×37.5÷100÷20", "steps": "①白菜可食部重量=5000×89%=4450g；②维生素C总量=4450×37.5÷100=1668.75mg；③人均=1668.75÷20≈83.44mg。", "result": "83.44mg", "resultNum": 83.44, "unit": "mg", "trap": "必须先乘可食部比例再算含量，最后除以20人。", "mnemonic": "先乘可食部，再除人数"}, "skills-297": {"cat": "change-rate", "point": "计算干预前后指标的减少率与增长率", "formula": "减少率 = (干预前 − 干预后) ÷ 干预前 ×100%；增长率 = (干预后 − 干预前) ÷ 干预前 ×100%", "given": "盐摄入量干预前12.5g/d、干预后8.5g/d；每周运动频次干预前1.5次、干预后3.5次", "sub": "(12.5−8.5)÷12.5；(3.5−1.5)÷1.5", "steps": "①盐减少量=12.5−8.5=4.0g，减少率=4.0÷12.5×100%=32%；②运动增长量=3.5−1.5=2.0次，增长率=2.0÷1.5×100%≈133.33%；③正确组合应为32%与133.33%，四个选项中无此组合（A项盐为36%）。", "result": "盐减少32%、运动增长133.33%", "resultNum": 32, "unit": "%", "trap": "减少率的分母是干预前值；8.5÷12.5=68%是干预后占比，不是减少率（更不是36%）。", "mnemonic": "变化量除以干预前", "dispute": true, "disputeNote": "争议：盐减少率=(12.5−8.5)÷12.5=32%，运动增长率=(3.5−1.5)÷1.5≈133.33%。原答案A项称盐降低36%，与计算不符（36%既非减少率32%，也非后/前比68%）；四选项无32%+133.33%的正确组合。未改原答案A，标注争议待题库修正选项。"}, "ppt-review-97": {"cat": "aa-score", "point": "按1973年FAO/WHO模式计算氨基酸评分并定第一限制氨基酸", "formula": "氨基酸评分 = 待测蛋白质中某氨基酸含量(mg/g蛋白质) ÷ 模式中该氨基酸含量 ×100；评分最低者为第一限制氨基酸", "given": "赖氨酸51、含硫氨基酸32、苏氨酸35（mg/g蛋白质）；1973年模式：赖氨酸55、含硫氨基酸35、苏氨酸40", "sub": "51÷55×100；32÷35×100；35÷40×100", "steps": "①赖氨酸评分=51÷55×100≈93；②含硫氨基酸评分=32÷35×100≈91；③苏氨酸评分=35÷40×100=87.5≈88；④三者中苏氨酸评分最低，为第一限制氨基酸，评分88，选C。", "result": "苏氨酸，88", "resultNum": 88, "unit": "", "trap": "比的是评分（与模式的比值）不是含量绝对值，含量最低的含硫氨基酸评分并非最低。", "mnemonic": "逐个除模式，最低是限制"}, "ppt-review-123": {"cat": "bmi", "point": "计算BMI并判断营养状况分级", "formula": "BMI = 体重(kg) ÷ 身高(m)²；成人分级：<18.5消瘦（17.0~18.4轻度消瘦，<17.0中重度消瘦），18.5~23.9正常，≥24超重", "given": "题干仅称“计算丽丽的BMI”，本批次文本未给出丽丽的身高与体重", "sub": "体重÷身高²（数值缺失，无法代入）", "steps": "①公式为BMI=体重(kg)÷身高(m)²；②因身高、体重数据缺失，无法复算BMI数值；③原答案B项“轻度消瘦”对应BMI约17.0~18.4，暂按原题保留，待补数据后复核。", "result": "轻度消瘦（原答案，数据缺失无法复算）", "resultNum": null, "unit": "", "trap": "身高用米、体重用千克；轻度与中重度消瘦以17.0为界。", "mnemonic": "体重除以身高平方，对照分级表", "dispute": true, "disputeNote": "争议（数据缺失）：题干未给出丽丽的身高与体重，无法计算BMI验证原答案B项“轻度消瘦”。未改原答案，待补齐身高体重后复核。"}};
+const FORMULA_CATS = {
+  "energy": { name: "三大营养素供能", formula: "总能量 = 蛋白质×4 + 脂肪×9 + 碳水化合物×4（kcal）", scene: "已知三大营养素克数求总能量", mnemonic: "蛋白碳水四，脂肪九" },
+  "energy-ratio": { name: "供能比", formula: "某营养素供能比 = 该营养素克数×产能系数 ÷ 总能量 ×100%", scene: "求蛋白质/脂肪/碳水供能占比", mnemonic: "先算总能量，再算占比" },
+  "reverse-grams": { name: "由能量反推克数", formula: "克数 = 总能量×供能比 ÷ 产能系数", scene: "已知总能量与供能比求克数", mnemonic: "能量乘比例，除以系数" },
+  "food-content": { name: "食物营养素含量", formula: "摄入量 = 食物量(g) × 每100g含量 ÷ 100", scene: "由食物重量求营养素摄入量", mnemonic: "量乘含量除一百" },
+  "per-capita": { name: "人均摄入量", formula: "人均摄入量 = 食物总消耗量 ÷ 人日数", scene: "膳食调查求每人每日摄入量", mnemonic: "总量除人日数" },
+  "bmi": { name: "BMI", formula: "BMI = 体重(kg) ÷ 身高(m)²", scene: "判断消瘦/正常/超重/肥胖", mnemonic: "体重除身高平方" },
+  "detection-rate": { name: "检出率/率的计算", formula: "检出率 = 检出人数 ÷ 受检人数 ×100%", scene: "营养缺乏检出率、患病率等", mnemonic: "分子是检出，分母是受检" },
+  "milk-convert": { name: "奶制品折合鲜奶", formula: "鲜奶量 = 奶制品量 × 奶制品蛋白质含量 ÷ 鲜奶蛋白质含量(3g/100g)", scene: "奶粉/奶酪等折合鲜奶量", mnemonic: "按蛋白质等量折合" },
+  "soy-convert": { name: "豆制品折合大豆", formula: "大豆量 = 豆制品量 × 豆制品蛋白质含量 ÷ 大豆蛋白质含量(35g/100g)", scene: "豆腐/豆浆等折合大豆量", mnemonic: "按蛋白质等量折合" },
+  "person-days": { name: "人日数", formula: "人日数 = Σ(每人进食天数×折合系数)；折合系数=个人能量需要÷标准人能量需要", scene: "群体膳食调查折算", mnemonic: "先折标准人，再累加" },
+  "weighing": { name: "称重记账法", formula: "实际消耗量 = 购入量 + 结存量 − 废弃量 − 剩余量；人均 = 消耗量 ÷ 人日数", scene: "称重法膳食调查计算", mnemonic: "进减出，人均除人日" },
+  "ffq": { name: "食物频率法", formula: "日均摄入量 = 食用频率(次/天) × 每次食用量", scene: "频率表估算摄入量", mnemonic: "频率乘每次量" },
+  "raw-cooked": { name: "生熟比", formula: "生熟比 = 生重 ÷ 熟重；熟重 = 生重 ÷ 生熟比", scene: "生熟重量换算", mnemonic: "生除熟得比值" },
+  "change-rate": { name: "增减率", formula: "变化率 = (新值 − 原值) ÷ 原值 ×100%", scene: "下降率/增长率计算", mnemonic: "差值除以原值" },
+  "exercise-energy": { name: "运动能耗", formula: "总能耗 = MET × 体重(kg) × 时间(h)；净增量 = (MET−1) × 体重 × 时间", scene: "身体活动能量消耗", mnemonic: "总量用MET，净增减一" },
+  "protein-nitrogen": { name: "蛋白质与氮", formula: "蛋白质(g) = 氮(g) × 6.25", scene: "凯氏定氮换算蛋白质", mnemonic: "氮乘六点二五" },
+  "nrv": { name: "NRV%", formula: "NRV% = 食品中营养素含量 ÷ 该营养素NRV ×100%", scene: "营养标签NRV百分比", mnemonic: "含量除以NRV" },
+  "inq": { name: "INQ 营养质量指数", formula: "INQ = 营养素密度 ÷ 能量密度 = (含量÷NRV) ÷ (能量÷能量NRV)", scene: "评价食物营养质量，>1为营养质量好", mnemonic: "营养密度比能量密度" },
+  "aa-score": { name: "氨基酸评分", formula: "氨基酸评分 = 被测蛋白质中某氨基酸含量 ÷ 参考蛋白质中该氨基酸含量 ×100；取最低者", scene: "蛋白质质量评价，限制氨基酸", mnemonic: "比参考，取最低" },
+  "true-digest": { name: "真消化率", formula: "真消化率 = [摄入氮 − (粪氮 − 粪代谢氮)] ÷ 摄入氮 ×100%", scene: "蛋白质消化率（扣除内源氮）", mnemonic: "粪氮先减代谢氮" },
+  "bio-value": { name: "生物价", formula: "生物价 = 储留氮 ÷ 吸收氮 ×100", scene: "蛋白质生物学价值", mnemonic: "储留比吸收" },
+  "net-util": { name: "净利用率", formula: "净利用率 = 储留氮 ÷ 摄入氮 ×100 = 消化率 × 生物价 ÷ 100", scene: "蛋白质净利用率", mnemonic: "储留比摄入" },
+  "n-balance": { name: "氮平衡", formula: "氮平衡 = 摄入氮 − (尿氮 + 粪氮 + 皮肤等其他氮损失)", scene: "判断蛋白质营养状态", mnemonic: "摄入减全部排出" },
+  "zscore": { name: "Z评分", formula: "Z = (实测值 − 参考中位数) ÷ 参考标准差", scene: "儿童生长发育评价", mnemonic: "差值除以标准差" },
+  "infant-weight": { name: "婴儿参考体重", formula: "1~6月：出生体重 + 月龄×0.7；7~12月：6 + 月龄×0.25（kg）", scene: "婴儿体重估算", mnemonic: "前六月七百克，后六月二百五" },
+  "pregnancy-gain": { name: "孕期增重", formula: "按孕前BMI分级：消瘦12.5~18kg，正常11.5~16kg，超重7~11.5kg，肥胖5~9kg", scene: "孕期适宜增重范围", mnemonic: "先算BMI，再对范围" },
+  "sodium-salt": { name: "钠与食盐换算", formula: "食盐(g) = 钠(mg) × 2.54 ÷ 1000；钠(mg) = 食盐(g) × 400", scene: "钠与食盐互换", mnemonic: "一克盐约四百毫克钠" },
+  "energy-unit": { name: "能量单位换算", formula: "1 kcal = 4.184 kJ；1 kJ = 0.239 kcal", scene: "千卡与千焦互换", mnemonic: "千卡乘四点一八四" },
+  "equal-energy": { name: "等能量替换", formula: "替换量 = 原食物量 × 原食物能量密度 ÷ 目标食物能量密度", scene: "食物等能量互换", mnemonic: "能量相等，密度成反比" },
+  "other-calc": { name: "其他计算", formula: "按题意列式计算，注意单位统一", scene: "综合计算题", mnemonic: "先统一单位，再列式" }
+};
+function calcIds() { return QUESTIONS.filter(q => CALC_INFO[q.id]).map(q => q.id); }
+function calcCatIds(cat) { return QUESTIONS.filter(q => CALC_INFO[q.id] && CALC_INFO[q.id].cat === cat).map(q => q.id); }
+function isVisualQ(q) { return (q.f || []).includes("has_table") || /如图|下表|表中|图示|表格/.test((q.sh || "") + q.s); }
+/* 共用题干案例分组：技能题按 sh 文本分组，案例ID取组内第一题题号 */
+const CASES = [];
+const CASE_OF = {};
+(function buildCases() {
+  const groups = {};
+  QUESTIONS.filter(q => q.b === "skills" && q.sh).forEach(q => {
+    const key = q.sh.replace(/\s+/g, "");
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(q);
+  });
+  Object.values(groups).forEach(g => {
+    g.sort((a, b) => a.n - b.n);
+    const cid = "case-" + g[0].n;
+    CASES.push({ id: cid, sh: g[0].sh, ids: g.map(q => q.id), first: g[0].n, last: g[g.length - 1].n });
+    g.forEach((q, ix) => { CASE_OF[q.id] = { cid, idx: ix, total: g.length }; });
+  });
+  CASES.sort((a, b) => a.first - b.first);
+})();
+function caseOf(q) { return CASE_OF[q.id] || null; }
+function highlightNums(el, text) {
+  el.innerHTML = "";
+  const parts = String(text).split(/(\d+(?:\.\d+)?\s*(?:g|kg|mg|μg|kcal|Kcal|%|ml|cm|m|人|天|次|岁|月)?)/g);
+  parts.forEach(p => {
+    if (/^\d/.test(p)) { const m = document.createElement("mark"); m.className = "num"; m.textContent = p; el.appendChild(m); }
+    else el.appendChild(document.createTextNode(p));
+  });
+}
+function calcBoxHtml(q) {
+  const c = CALC_INFO[q.id];
+  if (!c) return "";
+  let h = '<div class="calcbox"><div class="lab">计算解析 · ' + (FORMULA_CATS[c.cat] ? FORMULA_CATS[c.cat].name : "计算题") + "</div>";
+  h += "<div><b>知识点：</b>" + esc(c.point) + "</div>";
+  h += "<div><b>公式：</b>" + esc(c.formula) + "</div>";
+  h += "<div><b>已知：</b>" + esc(c.given) + "</div>";
+  h += "<div><b>代入：</b>" + esc(c.sub) + "</div>";
+  h += "<div><b>计算：</b>" + esc(c.steps) + "</div>";
+  h += "<div><b>结果：</b>" + esc(c.result) + "</div>";
+  if (c.trap) h += "<div><b>易错：</b>" + esc(c.trap) + "</div>";
+  if (c.mnemonic) h += "<div><b>口诀：</b>" + esc(c.mnemonic) + "</div>";
+  if (c.dispute) h += '<div class="dispute">争议题：按公式计算结果与原参考答案不一致，考试以原参考答案为准。' + esc(c.disputeNote || "") + "</div>";
+  return h + "</div>";
+}
+function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
 const LS_KEY = "ggnutrition_quiz_v1";
 const LS_PROFILES = "ggnutrition_quiz_profiles_v1";
 const LS_OLD = "yyqs_v1";
 const DAY = 86400000;
-const APP_VERSION = "2.0.0-stage1";
+const APP_VERSION = "2.0.0-stage2";
 
 /* ===== V2 第一阶段：数据安全全局状态 ===== */
 let ANOMALY = null;              // {type,key,profileId,raw,quarantineKey,msg} 未解决前暂停覆盖对应键
@@ -383,7 +551,19 @@ function validateProfilesObj(p) {
 function countDoneState(s) { let n = 0; if (s && s.rec) Object.values(s.rec).forEach(x => { if (x && x.a > 0) n++; }); return n; }
 function countWrongState(s) { let n = 0; if (s && s.rec) Object.values(s.rec).forEach(x => { if (x && x.wrong) n++; }); return n; }
 function countFavState(s) { let n = 0; if (s && s.rec) Object.values(s.rec).forEach(x => { if (x && x.fav) n++; }); return n; }
-function emptyState() { return { rec: {}, conq: [], sess: {}, exams: [], meta: { v: 2, rev: 0, updatedAt: 0 } }; }
+function emptyState() { return { rec: {}, conq: [], sess: {}, exams: [], meta: { v: 2, rev: 0, updatedAt: 0 }, listen: { bp: null, heard: {}, sec: 0 }, variant: { done: 0, right: 0, byCat: {} }, settings: { examDate: "2026-12-26", fontScale: 1 }, daily: { date: "", fresh: 0 } }; }
+function sanitizeStage2(out) {
+  const L = isPlainObj(out.listen) ? out.listen : {};
+  out.listen = { bp: isPlainObj(L.bp) ? L.bp : null, heard: isPlainObj(L.heard) ? L.heard : {}, sec: typeof L.sec === "number" ? L.sec : 0 };
+  const V = isPlainObj(out.variant) ? out.variant : {};
+  out.variant = { done: typeof V.done === "number" ? V.done : 0, right: typeof V.right === "number" ? V.right : 0, byCat: isPlainObj(V.byCat) ? V.byCat : {} };
+  const ST = isPlainObj(out.settings) ? out.settings : {};
+  out.settings = { examDate: typeof ST.examDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(ST.examDate) ? ST.examDate : "2026-12-26", fontScale: [1, 1.15, 1.3].includes(ST.fontScale) ? ST.fontScale : 1 };
+  const D = isPlainObj(out.daily) ? out.daily : {};
+  out.daily = { date: typeof D.date === "string" ? D.date : "", fresh: typeof D.fresh === "number" ? D.fresh : 0 };
+  Object.keys(out.rec).forEach(id => { const r = out.rec[id]; if (typeof r.w !== "number") r.w = r.wrong ? 1 : 0; if (typeof r.lastWrong !== "number") r.lastWrong = 0; });
+  return out;
+}
 function sanitizeState(s) {
   if (!isPlainObj(s)) return emptyState();
   const out = Object.assign({}, s); // 保留未知字段，禁止丢字段
@@ -403,7 +583,7 @@ function sanitizeState(s) {
   if (typeof m.updatedAt !== "number") m.updatedAt = 0;
   m.v = 2;
   out.meta = m;
-  return out;
+  return sanitizeStage2(out);
 }
 function sanitizeProfiles(p) {
   const out = Object.assign({}, p);
@@ -585,6 +765,8 @@ function pickRecord(x, y) {
   else { base = Object.assign({}, x); base.wrong = !!(x.wrong || y.wrong); base.fav = !!(x.fav || y.fav); }
   const out = Object.assign({}, base);
   out.u = Math.max(x.u || 0, y.u || 0);
+  out.w = Math.max(x.w || 0, y.w || 0);
+  out.lastWrong = Math.max(x.lastWrong || 0, y.lastWrong || 0);
   return out;
 }
 function mergeStates(a, b) {
@@ -612,6 +794,17 @@ function mergeStates(a, b) {
     if (!sa) out.sess[k] = sb; else if (!sb) out.sess[k] = sa;
     else out.sess[k] = ((sb.ts || 0) >= (sa.ts || 0)) ? sb : sa;
   });
+  // 第二阶段字段合并：听题 heard 逐题取大、sec 取大、断点取新；变式按类取 done 大者；设置取 updatedAt 新者；daily 同日取大、异日取新日
+  out.listen = { bp: null, heard: {}, sec: Math.max((A.listen && A.listen.sec) || 0, (B.listen && B.listen.sec) || 0) };
+  [A, B].forEach(X => { const h = (X.listen && X.listen.heard) || {}; Object.keys(h).forEach(id => { out.listen.heard[id] = Math.max(out.listen.heard[id] || 0, h[id] || 0); }); });
+  const bpa = A.listen && A.listen.bp, bpb = B.listen && B.listen.bp;
+  out.listen.bp = !bpa ? bpb : !bpb ? bpa : ((bpb.ts || 0) >= (bpa.ts || 0) ? bpb : bpa);
+  out.variant = { done: 0, right: 0, byCat: {} };
+  [A, B].forEach(X => { const bc = (X.variant && X.variant.byCat) || {}; Object.keys(bc).forEach(c => { const cur2 = out.variant.byCat[c]; if (!cur2 || (bc[c].done || 0) > (cur2.done || 0)) out.variant.byCat[c] = Object.assign({}, bc[c]); }); });
+  Object.values(out.variant.byCat).forEach(v => { out.variant.done += v.done || 0; out.variant.right += v.right || 0; });
+  out.settings = Object.assign({}, ((A.meta.updatedAt || 0) >= (B.meta.updatedAt || 0) ? A.settings : B.settings) || {});
+  const da = A.daily || {}, db = B.daily || {};
+  out.daily = da.date === db.date ? { date: da.date || "", fresh: Math.max(da.fresh || 0, db.fresh || 0) } : Object.assign({}, (da.date || "") > (db.date || "") ? da : db);
   out.meta = Object.assign({}, B.meta, A.meta);
   out.meta.rev = Math.max(A.meta.rev || 0, B.meta.rev || 0);
   out.meta.updatedAt = Math.max(A.meta.updatedAt || 0, B.meta.updatedAt || 0);
@@ -788,7 +981,7 @@ async function bootSnapshotAndIntegrity() {
   updateSaveUI(true);
 }
 function rec(id) {
-  if (!S.rec[id]) S.rec[id] = { a: 0, r: 0, wrong: false, fav: false, streak: 0, due: 0, stage: -1, cdue: 0, u: 0 };
+  if (!S.rec[id]) S.rec[id] = { a: 0, r: 0, wrong: false, fav: false, streak: 0, due: 0, stage: -1, cdue: 0, u: 0, w: 0, lastWrong: 0 };
   return S.rec[id];
 }
 function cleanStem(s) { return (s || "").replace(/^\s*\[(单选题|多选题|单选|多选)\]\s*/, ""); }
@@ -822,7 +1015,9 @@ function dueIds() {
 /* 记录一次作答（练习/复习/错题模式） */
 function recordAnswer(q, ok, mode) {
   const r = rec(q.id);
+  const firstTime = r.a === 0;
   r.a++;
+  if (firstTime) { const td = fmtDate(Date.now()); if (S.daily.date !== td) S.daily = { date: td, fresh: 0 }; S.daily.fresh++; }
   r.u = Date.now();
   ANSWERS_SINCE_SNAP++;
   if (ok) {
@@ -840,6 +1035,8 @@ function recordAnswer(q, ok, mode) {
     }
   } else {
     r.streak = 0;
+    r.w = (r.w || 0) + 1; // 历史错误次数：答对一次不清零，供高频错题筛选
+    r.lastWrong = Date.now();
     if (!r.wrong) { r.wrong = true; }
     r.stage = -1; r.cdue = 0;
     r.due = Date.now() + DAY; // 错题次日起进入到期复习
@@ -848,7 +1045,7 @@ function recordAnswer(q, ok, mode) {
 }
 
 /* ================= 视图切换 ================= */
-const VIEWS = ["v-home", "v-exampick", "v-quiz", "v-result", "v-list", "v-profiles"];
+const VIEWS = ["v-home", "v-exampick", "v-quiz", "v-result", "v-list", "v-profiles", "v-listen", "v-variant"];
 function show(id) {
   VIEWS.forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id));
   window.scrollTo(0, 0);
@@ -910,9 +1107,43 @@ function renderHome() {
     rlist.appendChild(btn);
   });
   renderContinue(done);
+  renderExamHome(done);
   updateSaveUI(true);
 }
 /* 继续上次学习：考试未交卷优先；区分累计已练与本轮进度，避免误以为进度丢失。 */
+
+/* 考前复习首页卡：倒计时（可设日期）+ 关键进度，保持简洁 */
+function renderExamHome(doneTotal) {
+  const el = $("exam-home");
+  if (!el) return;
+  const today = fmtDate(Date.now());
+  const examDate = (S.settings && S.settings.examDate) || "2026-12-26";
+  const days = Math.round((new Date(examDate + "T00:00:00") - new Date(today + "T00:00:00")) / DAY);
+  const fresh = S.daily && S.daily.date === today ? S.daily.fresh : 0;
+  const calcTotal = calcIds().length;
+  const calcDone = calcIds().filter(id => S.rec[id] && S.rec[id].a > 0).length;
+  const lt = S.exams.find(x => x.kind === "theory");
+  const ls = S.exams.find(x => x.kind === "skills");
+  el.innerHTML =
+    '<div class="small">距离考试（' + examDate + '）</div><div class="cd">' + (days >= 0 ? "还有 " + days + " 天" : "已过 " + (-days) + " 天") + "</div>" +
+    '<div class="grid">' +
+    "<div>累计已刷：<b>" + doneTotal + "</b> / " + QUESTIONS.length + "</div>" +
+    "<div>剩余未刷：<b>" + (QUESTIONS.length - doneTotal) + "</b></div>" +
+    "<div>今日新增：<b>" + fresh + "</b> 题</div>" +
+    "<div>当前错题：<b>" + wrongIds().length + "</b> · 待复习 <b>" + dueIds().length + "</b></div>" +
+    "<div>计算题：<b>" + calcDone + "</b> / " + calcTotal + "</div>" +
+    "<div>最近模拟：理论 " + (lt ? lt.score + " 分" : "—") + " · 技能 " + (ls ? ls.score + " 分" : "—") + "</div>" +
+    "</div>" +
+    '<div style="margin-top:8px"><label class="small">考试日期 <input type="date" id="exam-date-in" value="' + examDate + '" style="font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"></label></div>';
+  const inp = $("exam-date-in");
+  inp.addEventListener("change", () => { if (inp.value) { S.settings.examDate = inp.value; save(); renderHome(); } });
+}
+function applyFont() {
+  const fs = (S.settings && S.settings.fontScale) || 1;
+  document.documentElement.style.setProperty("--fs", fs);
+  const b = $("m-font");
+  if (b) b.textContent = "字号：" + (fs === 1 ? "标准" : fs === 1.15 ? "大" : "特大");
+}
 function renderContinue(doneTotal) {
   const wrap = $("continue-wrap");
   if (!wrap) return;
@@ -995,6 +1226,20 @@ function restoreSess(sessKey, mode, freshIds) {
   Object.keys(old.judged || {}).forEach(k => { if (idset[k]) judged[k] = old.judged[k]; });
   return { ids, i, ans, judged };
 }
+const WRONG_FILTERS = { w1: "错1次", w2: "错2次", w3: "错3次以上", recent: "最近仍错", conq: "已攻克", calc: "计算错题", multi: "多选错题" };
+function wrongFilterIds(f) {
+  return QUESTIONS.filter(q => {
+    const r = S.rec[q.id]; if (!r) return false;
+    if (f === "w1") return (r.w || 0) === 1;
+    if (f === "w2") return (r.w || 0) === 2;
+    if (f === "w3") return (r.w || 0) >= 3;
+    if (f === "recent") return r.wrong && r.lastWrong && Date.now() - r.lastWrong < 7 * DAY;
+    if (f === "conq") return S.conq.some(c => c.id === q.id);
+    if (f === "calc") return r.wrong && !!CALC_INFO[q.id];
+    if (f === "multi") return r.wrong && q.t === "multi";
+    return false;
+  }).map(q => q.id);
+}
 function startPractice(opts) {
   let ids, title, sessKey;
   if (opts.mode === "seq") {
@@ -1019,13 +1264,67 @@ function startPractice(opts) {
     ids = dueIds();
     title = "到期复习";
     sessKey = "review";
+  } else if (opts.mode === "calc") {
+    ids = calcIds();
+    title = "计算题专项 · 全部计算题";
+    sessKey = "calc-all";
+  } else if (opts.mode === "calc-cat") {
+    ids = calcCatIds(opts.cat);
+    title = "计算专项 · " + (FORMULA_CATS[opts.cat] ? FORMULA_CATS[opts.cat].name : opts.cat);
+    sessKey = "calc-cat-" + opts.cat;
+  } else if (opts.mode === "calc-bank") {
+    ids = calcIds().filter(id => BYID[id].b === opts.bank);
+    title = "计算专项 · " + BANKS[opts.bank].short;
+    sessKey = "calc-bank-" + opts.bank;
+  } else if (opts.mode === "calc-wrong") {
+    ids = calcIds().filter(id => { const r = S.rec[id]; return r && r.wrong; });
+    title = "计算错题";
+    sessKey = "calc-wrong";
+  } else if (opts.mode === "calc-unmastered") {
+    ids = calcIds().filter(id => { const r = S.rec[id]; return !r || r.a === 0 || r.wrong; });
+    title = "未掌握计算题";
+    sessKey = "calc-unmastered";
+  } else if (opts.mode === "case") {
+    const cs = CASES.find(c => c.id === opts.caseId);
+    ids = cs ? [...cs.ids] : [];
+    title = "共用题干案例 · 技能第" + (cs ? cs.first : "") + "题起";
+    sessKey = "case-" + opts.caseId;
+  } else if (opts.mode === "case-all") {
+    ids = CASES.flatMap(c => c.ids);
+    title = "共用题干专项 · 全部案例";
+    sessKey = "case-all";
+  } else if (opts.mode === "case-rand") {
+    ids = shuffle(CASES).flatMap(c => c.ids);
+    title = "共用题干专项 · 按案例随机";
+    sessKey = "case-rand";
+  } else if (opts.mode === "quick") {
+    const pool = opts.bank ? QUESTIONS.filter(q => q.b === opts.bank) : QUESTIONS;
+    ids = pool.map(q => q.id);
+    title = (opts.bank ? BANKS[opts.bank].name : "全部题库") + " · 快速背题";
+    sessKey = "quick-" + (opts.bank || "all");
+  } else if (opts.mode === "multi") {
+    ids = QUESTIONS.filter(q => q.t === "multi").map(q => q.id);
+    title = "多选强化";
+    sessKey = "multi-all";
+  } else if (opts.mode === "multi-wrong") {
+    ids = QUESTIONS.filter(q => q.t === "multi" && S.rec[q.id] && S.rec[q.id].wrong).map(q => q.id);
+    title = "多选错题强化";
+    sessKey = "multi-wrong";
+  } else if (opts.mode === "wrong-filter") {
+    ids = wrongFilterIds(opts.filter);
+    title = "高频错题 · " + (WRONG_FILTERS[opts.filter] || opts.filter);
+    sessKey = "wf-" + opts.filter;
+  } else if (opts.mode === "exam-wrong") {
+    ids = (opts.ids || []).filter(id => BYID[id]);
+    title = "重练本次考试错题";
+    sessKey = null;
   } else if (opts.mode === "recite") {
     const pool = opts.bank ? QUESTIONS.filter(q => q.b === opts.bank) : QUESTIONS;
     ids = pool.map(q => q.id);
     title = (opts.bank ? BANKS[opts.bank].name : "全部题库") + " · 背题模式";
     sessKey = "recite-" + (opts.bank || "all");
   }
-  if (!ids.length) { showList(opts.mode === "wrong" ? "wrong-empty" : opts.mode === "fav" ? "fav-empty" : "review-empty"); return; }
+  if (!ids.length) { if (opts.mode === "wrong" || opts.mode === "fav" || opts.mode === "review") { showList(opts.mode === "wrong" ? "wrong-empty" : opts.mode === "fav" ? "fav-empty" : "review-empty"); } else flashConfirm("这个范围暂时没有题目（可能尚未产生错题或该分类无题）。"); return; }
   cur = { kind: "practice", mode: opts.mode, bank: opts.bank || null, ids, i: 0, ans: {}, judged: {}, sessKey, title };
   const restored = sessKey ? restoreSess(sessKey, opts.mode, ids) : null;
   if (restored) { cur.ids = restored.ids; cur.i = restored.i; cur.ans = restored.ans; cur.judged = restored.judged; }
@@ -1042,7 +1341,8 @@ function renderQ() {
   sel = cur.ans[q.id] ? [...cur.ans[q.id]] : [];
   const judged = cur.kind === "practice" && !!cur.judged[q.id];
   const examDone = cur.kind === "exam" && cur.submitted;
-  const reciting = cur.kind === "practice" && cur.mode === "recite";
+  const reciting = cur.kind === "practice" && (cur.mode === "recite" || cur.mode === "quick");
+  const quickMode = cur.kind === "practice" && cur.mode === "quick";
   const showFeedback = judged || examDone || reciting;
   const myOk = showFeedback && !reciting ? isCorrect(q, cur.ans[q.id] || []) : null;
 
@@ -1057,13 +1357,34 @@ function renderQ() {
   $("q-fav").textContent = r.fav ? "★" : "☆";
   $("q-fav").classList.toggle("on", !!r.fav);
 
-  if (q.sh) { $("q-shared").classList.remove("hidden"); $("q-shared-t").textContent = q.sh; }
-  else $("q-shared").classList.add("hidden");
-  $("q-stem").textContent = cleanStem(q.s);
+  if (q.sh) {
+    $("q-shared").classList.remove("hidden");
+    const shEl = $("q-shared-t");
+    if (CALC_INFO[q.id]) highlightNums(shEl, q.sh); else shEl.textContent = q.sh;
+    const co = caseOf(q);
+    $("q-case-pos").textContent = co ? "（本案例第 " + (co.idx + 1) + " 问 / 共 " + co.total + " 问）" : "";
+    const bar = $("q-casebar"); bar.innerHTML = "";
+    if (co) {
+      const cs = CASES.find(c => c.id === co.cid);
+      cs.ids.forEach((cid2, ix) => {
+        const dot = document.createElement("i");
+        dot.textContent = ix + 1;
+        if (cur.judged && cur.judged[cid2] === "right") dot.classList.add("done");
+        else if (cur.judged && cur.judged[cid2] === "wrong") dot.classList.add("bad");
+        else if ((cur.ans[cid2] || []).length) dot.classList.add("done");
+        if (cid2 === q.id) dot.classList.add("cur");
+        dot.title = "第" + (ix + 1) + "问";
+        bar.appendChild(dot);
+      });
+    }
+  } else $("q-shared").classList.add("hidden");
+  if (CALC_INFO[q.id]) highlightNums($("q-stem"), cleanStem(q.s)); else $("q-stem").textContent = cleanStem(q.s);
+  renderTools(q);
 
   const box = $("q-opts");
   box.innerHTML = "";
-  q.o.forEach(([k, txt]) => {
+  const showAllOpts = !quickMode || cur.showAllOpts === q.id;
+  q.o.filter(([k]) => showAllOpts || q.a.includes(k)).forEach(([k, txt]) => {
     const b = document.createElement("button");
     b.className = "opt";
     b.innerHTML = '<span class="k"></span><span class="t"></span>';
@@ -1089,7 +1410,13 @@ function renderQ() {
     v.classList.remove("hidden");
     if (reciting) {
       v.className = "verdict ok";
-      v.innerHTML = "<b>正确答案：" + q.a.join("、") + "</b>";
+      v.innerHTML = "<b>正确答案：" + q.a.join("、") + "</b>" + q.a.map(k => { const o = q.o.find(x => x[0] === k); return o ? "<br>" + k + ". " + esc(o[1]) : ""; }).join("");
+      if (quickMode && cur.showAllOpts !== q.id) {
+        const eb = document.createElement("button");
+        eb.className = "btn"; eb.textContent = "展开全部选项"; eb.style.marginTop = "8px";
+        eb.addEventListener("click", () => { cur.showAllOpts = q.id; renderQ(); });
+        v.appendChild(document.createElement("br")); v.appendChild(eb);
+      }
     } else {
       v.className = "verdict " + (myOk ? "ok" : "bad");
       v.innerHTML = myOk ? "<b>✓ 回答正确</b>" :
@@ -1103,9 +1430,118 @@ function renderQ() {
     } else {
       e.innerHTML = '<div class="lab">解析</div><div>解析待补充</div><div class="src">解析由 AI 生成，仅供参考，以教材为准</div>';
     }
+    if (quickMode) {
+      const core = CALC_INFO[q.id] ? (CALC_INFO[q.id].formula + "；" + (CALC_INFO[q.id].mnemonic || "")) : (q.e ? q.e.split(/[。；]/)[0] + "。" : "");
+      if (core) e.innerHTML += '<div class="calcbox"><div class="lab">核心记忆点</div><div>' + esc(core) + "</div></div>";
+    }
+    e.innerHTML += calcBoxHtml(q);
+    if (q.t === "multi" && !reciting) e.innerHTML += multiFeedbackHtml(q);
   } else { v.classList.add("hidden"); e.classList.add("hidden"); }
 }
 
+
+/* 多选反馈：正确集合、漏选、误选；误选原因只引用原解析中能对应上的句子，无依据不编造 */
+function multiFeedbackHtml(q) {
+  const mine = cur.ans[q.id] || [];
+  const missed = q.a.filter(k => !mine.includes(k));
+  const extra = mine.filter(k => !q.a.includes(k));
+  const optText = k => { const o = q.o.find(x => x[0] === k); return o ? k + ". " + o[1] : k; };
+  let h = '<div class="calcbox"><div class="lab">多选复盘</div>';
+  h += "<div><b>正确集合：</b>" + q.a.map(optText).map(esc).join("；") + "</div>";
+  if (missed.length) h += "<div><b>漏选：</b>" + missed.map(optText).map(esc).join("；") + "</div>";
+  if (extra.length) {
+    h += "<div><b>误选：</b>" + extra.map(optText).map(esc).join("；") + "</div>";
+    extra.forEach(k => {
+      const o = q.o.find(x => x[0] === k);
+      const frag = o ? o[1].replace(/[（(].*$/, "").slice(0, 8) : "";
+      const sent = (q.e || "").split(/[。；]/).find(s => frag && s.includes(frag));
+      h += "<div>" + esc(optText(k)) + "：" + (sent ? "原解析相关说明——" + esc(sent) + "。" : "原解析未单独说明该选项为何错误，请结合上方解析判断。") + "</div>";
+    });
+  }
+  if (!missed.length && !extra.length) h += "<div>本题全选正确。</div>";
+  if (CALC_INFO[q.id] && CALC_INFO[q.id].mnemonic) h += "<div><b>口诀：</b>" + esc(CALC_INFO[q.id].mnemonic) + "</div>";
+  return h + "</div>";
+}
+/* 答题工具：简易计算器 + 草稿区（考试与计算题练习显示） */
+let calcExpr = "";
+function renderTools(q) {
+  const t = $("q-tools");
+  if (!t) return;
+  const showTools = cur.kind === "exam" || !!CALC_INFO[q.id] || (cur.mode && cur.mode.indexOf("calc") === 0);
+  if (!showTools) { t.innerHTML = ""; delete t.dataset.built; return; }
+  if (t.dataset.built) return;
+  t.dataset.built = "1";
+  t.innerHTML = '<div class="calcbox"><div class="lab">计算工具</div>' +
+    '<button class="btn" id="tool-calc-btn">计算器</button> <button class="btn" id="tool-scratch-btn">草稿区</button>' +
+    '<div id="tool-calc" class="hidden"><div class="calc-disp" id="calc-disp">0</div><div class="calc-pad" id="calc-pad"></div></div>' +
+    '<div id="tool-scratch" class="hidden" style="margin-top:8px"><textarea class="scratch" id="scratch-ta" placeholder="草稿区：写计算过程，不计分"></textarea></div></div>';
+  const pad = $("calc-pad");
+  ["7","8","9","÷","4","5","6","×","1","2","3","−","0",".","=","+","C","⌫","(",")"].forEach(k => {
+    const b = document.createElement("button"); b.textContent = k;
+    b.addEventListener("click", () => calcPress(k));
+    pad.appendChild(b);
+  });
+  $("tool-calc-btn").addEventListener("click", () => $("tool-calc").classList.toggle("hidden"));
+  $("tool-scratch-btn").addEventListener("click", () => $("tool-scratch").classList.toggle("hidden"));
+}
+function calcPress(k) {
+  const d = $("calc-disp");
+  if (k === "C") calcExpr = "";
+  else if (k === "⌫") calcExpr = calcExpr.slice(0, -1);
+  else if (k === "=") {
+    try {
+      const expr = calcExpr.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
+      if (!/^[0-9.+\-*/()\s]+$/.test(expr)) throw new Error("bad");
+      const v = Function('"use strict";return (' + expr + ")")();
+      calcExpr = String(Math.round(v * 1e10) / 1e10);
+    } catch (e) { calcExpr = ""; d.textContent = "表达式有误"; return; }
+  } else calcExpr += k;
+  d.textContent = calcExpr || "0";
+}
+$("q-shared-toggle").addEventListener("click", () => {
+  const t = $("q-shared-t"), bar = $("q-casebar"), b = $("q-shared-toggle");
+  const hide = !t.classList.contains("hidden");
+  t.classList.toggle("hidden", hide); bar.classList.toggle("hidden", hide);
+  b.textContent = hide ? "展开题干" : "收起";
+});
+/* 案例复盘：整组小题完成后的统一复盘 */
+function showCaseReview(caseId) {
+  const cs = CASES.find(c => c.id === caseId);
+  if (!cs) { show("v-home"); return; }
+  const t = $("l-title"), body = $("l-body");
+  t.textContent = "案例复盘 · 技能第" + cs.first + "题起";
+  body.innerHTML = "";
+  let right = 0;
+  const rows = cs.ids.map(id => {
+    const q = BYID[id];
+    const ok = cur && cur.judged ? cur.judged[id] === "right" : null;
+    if (ok) right++;
+    return { q, ok };
+  });
+  const head = document.createElement("div");
+  head.className = "fcard";
+  const cats = [...new Set(cs.ids.map(id => CALC_INFO[id] && FORMULA_CATS[CALC_INFO[id].cat] ? FORMULA_CATS[CALC_INFO[id].cat].name : null).filter(Boolean))];
+  head.innerHTML = "<b>本案例答对 " + right + " / " + cs.ids.length + " 题</b>" +
+    '<div class="small" style="margin-top:6px">共用条件：' + esc(cs.sh) + "</div>" +
+    (cats.length ? '<div class="small">涉及公式：' + cats.map(esc).join("、") + "</div>" : "") +
+    '<div class="small">小题关联：同一案例的数字与条件共用，改一问的数字会影响其他问，复盘时请对照共用条件核对易混数字。</div>';
+  body.appendChild(head);
+  rows.forEach(({ q, ok }) => {
+    const row = document.createElement("button");
+    row.className = "listrow";
+    row.innerHTML = '<div class="grow"><span class="tag ' + (ok ? "" : "gray") + '">' + (ok === null ? "未判" : ok ? "答对" : "答错") + '</span> <span class="st"></span><div class="small"></div></div>';
+    row.querySelector(".st").textContent = "第" + q.n + "题 " + cleanStem(q.s);
+    row.querySelector(".small").textContent = "正确答案：" + q.a.join("、") + (CALC_INFO[q.id] ? " · " + CALC_INFO[q.id].formula + " → " + CALC_INFO[q.id].result : "");
+    row.addEventListener("click", () => { cur = { kind: "practice", mode: "single-view", ids: [q.id], i: 0, ans: {}, judged: {}, sessKey: null, title: "案例复盘" }; show("v-quiz"); renderQ(); });
+    body.appendChild(row);
+  });
+  const again = document.createElement("button");
+  again.className = "btn main"; again.style.width = "100%"; again.style.marginTop = "12px";
+  again.textContent = "再练一次本案例";
+  again.addEventListener("click", () => startPractice({ mode: "case", caseId }));
+  body.appendChild(again);
+  show("v-list");
+}
 function pickOption(q, k) {
   if (cur.mode === "recite") return;
   const judged = cur.kind === "practice" && cur.judged[q.id];
@@ -1145,8 +1581,11 @@ $("q-prev").addEventListener("click", () => { if (cur.i > 0) { cur.i--; persistS
 $("q-next").addEventListener("click", () => {
   if (cur.i < cur.ids.length - 1) { cur.i++; persistSess(); renderQ(); }
   else if (cur.kind === "practice") {
+    const finishedCase = cur.mode === "case" ? (caseOf(curQ()) || {}).cid : null;
+    const judgedCopy = Object.assign({}, cur.judged);
     if (cur.sessKey) { delete S.sess[cur.sessKey]; save(); }
-    show("v-home");
+    if (finishedCase) { cur.judged = judgedCopy; showCaseReview(finishedCase); }
+    else show("v-home");
   }
 });
 $("q-back").addEventListener("click", () => {
@@ -1206,6 +1645,398 @@ async function resolveAnomalyContinue() {
   flashConfirm("已保留隔离的原始数据与历史快照，并恢复正常保存。如需找回旧记录，可到「学习记录与数据安全」恢复历史备份。");
 }
 
+
+/* ================= 自动听题 ================= */
+const CN_DIGITS = ["零","一","二","三","四","五","六","七","八","九"];
+function intToCn(n) {
+  n = Math.floor(Math.abs(n));
+  if (n === 0) return "零";
+  if (n >= 10000) {
+    const hi = Math.floor(n / 10000), lo = n % 10000;
+    return intToCn(hi) + "万" + (lo ? (lo < 1000 ? "零" : "") + intToCn(lo) : "");
+  }
+  const units = ["", "十", "百", "千"];
+  const s = String(n); let out = "", zeroPending = false;
+  for (let i = 0; i < s.length; i++) {
+    const d = +s[i], pos = s.length - 1 - i;
+    if (d === 0) { zeroPending = true; continue; }
+    if (zeroPending && out) out += "零";
+    zeroPending = false;
+    if (!(d === 1 && pos === 1 && s.length === 2)) out += CN_DIGITS[d];
+    out += units[pos];
+  }
+  return out;
+}
+function numToCn(x) {
+  const s = String(x);
+  if (s.includes(".")) {
+    const [a, b] = s.split(".");
+    return intToCn(+a) + "点" + b.split("").map(d => CN_DIGITS[+d]).join("");
+  }
+  return intToCn(+s);
+}
+const UNIT_CN = { "g": "克", "kg": "千克", "mg": "毫克", "μg": "微克", "ug": "微克", "ml": "毫升", "L": "升", "cm": "厘米", "m": "米", "kcal": "千卡", "Kcal": "千卡", "kJ": "千焦", "KJ": "千焦", "mmol/L": "毫摩尔每升", "g/L": "克每升", "mg/100g": "毫克每百克", "g/100g": "克每百克", "kcal/g": "千卡每克" };
+function speakNormalize(text) {
+  let t = String(text || "");
+  t = t.replace(/BMI/g, "身体质量指数B M I").replace(/NRV/g, "N R V").replace(/INQ/g, "I N Q").replace(/PAL/g, "P A L")
+       .replace(/EAR/g, "E A R").replace(/RNI/g, "R N I").replace(/MET/g, "梅脱");
+  t = t.replace(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/g, (m, a, b) => numToCn(b) + "分之" + numToCn(a));
+  t = t.replace(/(\d+(?:\.\d+)?)\s*%/g, (m, a) => "百分之" + numToCn(a));
+  t = t.replace(/(\d+(?:\.\d+)?)\s*[~～\-–—]\s*(\d+(?:\.\d+)?)/g, (m, a, b) => numToCn(a) + "到" + numToCn(b));
+  t = t.replace(/(\d+(?:\.\d+)?)\s*(mg\/100g|g\/100g|mmol\/L|g\/L|kcal\/g|kcal|Kcal|kJ|KJ|kg|mg|μg|ug|ml|cm|g|L|m)(?![a-zA-Z])/g,
+    (m, a, u) => numToCn(a) + (UNIT_CN[u] || u));
+  t = t.replace(/(\d+(?:\.\d+)?)/g, (m, a) => numToCn(a));
+  t = t.replace(/²/g, "的平方").replace(/³/g, "的立方")
+       .replace(/×/g, "乘以").replace(/\*/g, "乘以").replace(/÷/g, "除以")
+       .replace(/≥/g, "大于等于").replace(/≤/g, "小于等于").replace(/>/g, "大于").replace(/</g, "小于")
+       .replace(/=/g, "等于").replace(/＋/g, "加").replace(/＋/g, "加").replace(/-/g, "减")
+       .replace(/μ/g, "微").replace(/（/g, "，").replace(/）/g, "，").replace(/\(/g, "，").replace(/\)/g, "，");
+  return t;
+}
+let LI = null; // {ids,i,mode,rate,think,sleepMin,order,loopOne,playing,segIdx,segs,timer,sleepDeadline,startedAt,lastCaseId,opts}
+function listenRanges() {
+  const R = [
+    { key: "all", name: "全部题目", ids: () => QUESTIONS.map(q => q.id) },
+    { key: "ts", name: "理论单选", ids: () => QUESTIONS.filter(q => q.b === "theory-single").map(q => q.id) },
+    { key: "tm", name: "理论多选", ids: () => QUESTIONS.filter(q => q.b === "theory-multi").map(q => q.id) },
+    { key: "sk", name: "技能考核", ids: () => QUESTIONS.filter(q => q.b === "skills").map(q => q.id) },
+    { key: "ppt", name: "复习重点PPT", ids: () => QUESTIONS.filter(q => q.b === "ppt-review").map(q => q.id) },
+    { key: "wrong", name: "错题", ids: () => wrongIds() },
+    { key: "fav", name: "收藏", ids: () => favIds() },
+    { key: "unseen", name: "未练", ids: () => QUESTIONS.filter(q => !(S.rec[q.id] && S.rec[q.id].a > 0)).map(q => q.id) },
+    { key: "calc", name: "计算专项", ids: () => calcIds() },
+    { key: "case", name: "共用题干专项", ids: () => CASES.flatMap(c => c.ids) }
+  ];
+  return R;
+}
+function openListen() {
+  show("v-listen");
+  renderListenSetup();
+}
+function chipRow(el, items, cur, onPick) {
+  el.innerHTML = "";
+  items.forEach(it => {
+    const b = document.createElement("button");
+    b.className = "chip" + (it.v === cur ? " on" : "");
+    b.textContent = it.label;
+    b.addEventListener("click", () => onPick(it.v));
+    el.appendChild(b);
+  });
+}
+function renderListenSetup() {
+  const el = $("li-setup");
+  $("li-player").classList.add("hidden");
+  el.classList.remove("hidden");
+  const st = (LI && LI.setup) || { range: "all", mode: "B", rate: 1, think: 5, sleep: 0, order: "seq", loopOne: false, readOpts: true, readExpl: true, readFormula: true, fromN: "", toN: "" };
+  LI = LI || {}; LI.setup = st;
+  const bp = S.listen && S.listen.bp;
+  let h = "";
+  if (bp && bp.ids && bp.ids.length) h += '<button class="btn main" id="li-resume" style="width:100%">继续上次听题（第 ' + ((bp.i || 0) + 1) + " / " + bp.ids.length + " 题）</button>";
+  h += '<div class="sec-title">听题范围</div><div class="chiprow" id="li-ranges"></div>';
+  h += '<div class="small">指定题号范围（按题库内题号，如 1-100，留空不限）：<input id="li-from" type="number" min="1" placeholder="起" style="width:70px;font:inherit;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"> – <input id="li-to" type="number" min="1" placeholder="止" style="width:70px;font:inherit;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"></div>';
+  h += '<div class="sec-title">听题模式</div><div class="chiprow" id="li-modes"></div>';
+  h += '<div class="small">A 直接背答案：题干→正确答案→解析；B 模拟答题：题干+选项→思考等待→正确答案；C 精讲记忆：题干/选项/答案/解析/公式/易错。</div>';
+  h += '<div class="sec-title">语速</div><div class="chiprow" id="li-rates"></div>';
+  h += '<div class="sec-title">思考时间（模式B）</div><div class="chiprow" id="li-thinks"></div>';
+  h += '<div class="sec-title">定时停止</div><div class="chiprow" id="li-sleeps"></div>';
+  h += '<div class="sec-title">播放方式</div><div class="chiprow" id="li-orders"></div>';
+  h += '<div class="chiprow" id="li-flags"></div>';
+  h += '<button class="btn main" id="li-start" style="width:100%;margin-top:14px">开始听题</button>';
+  h += '<p class="small" style="margin-top:10px;line-height:1.7">听题记录单独统计（已听 ' + Object.keys((S.listen && S.listen.heard) || {}).length + ' 题 · 累计约 ' + Math.round(((S.listen && S.listen.sec) || 0) / 60) + ' 分钟），听过不等于答对，不计入掌握判定。含表格/图片的题会提示查看原题。锁屏后能否继续播放取决于手机浏览器策略，建议保持页面在前台。</p>';
+  el.innerHTML = h;
+  chipRow($("li-ranges"), listenRanges().map(r => ({ v: r.key, label: r.name })), st.range, v => { st.range = v; renderListenSetup(); });
+  chipRow($("li-modes"), [{ v: "A", label: "A 直接背答案" }, { v: "B", label: "B 模拟答题" }, { v: "C", label: "C 精讲记忆" }], st.mode, v => { st.mode = v; renderListenSetup(); });
+  chipRow($("li-rates"), [0.75, 1, 1.25, 1.5, 1.75, 2].map(r => ({ v: r, label: r + "×" })), st.rate, v => { st.rate = v; renderListenSetup(); });
+  chipRow($("li-thinks"), [0, 3, 5, 8, 10, 15].map(r => ({ v: r, label: r + "秒" })), st.think, v => { st.think = v; renderListenSetup(); });
+  chipRow($("li-sleeps"), [{ v: 0, label: "不限" }, { v: 15, label: "15分钟" }, { v: 30, label: "30分钟" }, { v: 45, label: "45分钟" }, { v: 60, label: "60分钟" }], st.sleep, v => { st.sleep = v; renderListenSetup(); });
+  chipRow($("li-orders"), [{ v: "seq", label: "顺序" }, { v: "rand", label: "随机" }], st.order, v => { st.order = v; renderListenSetup(); });
+  chipRow($("li-flags"), [
+    { v: "loopOne", label: (st.loopOne ? "✓ " : "") + "单题循环" },
+    { v: "readOpts", label: (st.readOpts ? "✓ " : "") + "朗读选项" },
+    { v: "readExpl", label: (st.readExpl ? "✓ " : "") + "朗读解析" },
+    { v: "readFormula", label: (st.readFormula ? "✓ " : "") + "朗读公式" }
+  ], null, v => { st[v] = !st[v]; renderListenSetup(); });
+  if (bp && bp.ids && bp.ids.length) $("li-resume").addEventListener("click", () => startListen(true));
+  $("li-start").addEventListener("click", () => startListen(false));
+}
+function buildListenIds(st) {
+  const r = listenRanges().find(x => x.key === st.range) || listenRanges()[0];
+  let ids = r.ids();
+  const fromN = parseInt(($("li-from") || {}).value, 10), toN = parseInt(($("li-to") || {}).value, 10);
+  if (!isNaN(fromN) || !isNaN(toN)) {
+    ids = ids.filter(id => { const n = BYID[id].n; return (isNaN(fromN) || n >= fromN) && (isNaN(toN) || n <= toN); });
+  }
+  if (st.order === "rand") {
+    // 共用题干按案例整体随机，不拆组
+    const caseIds = new Set(CASES.flatMap(c => c.ids));
+    const inCase = ids.filter(id => caseIds.has(id)), rest = ids.filter(id => !caseIds.has(id));
+    const byCase = {};
+    inCase.forEach(id => { const c = CASE_OF[id].cid; (byCase[c] = byCase[c] || []).push(id); });
+    ids = shuffle(Object.values(byCase)).flatMap(g => g).concat(shuffle(rest));
+    ids = shuffle(ids.map((id, ix) => ({ id, g: CASE_OF[id] ? CASE_OF[id].cid : "s" + ix })).reduce((acc, x) => { const last = acc[acc.length - 1]; if (last && last.g === x.g) last.ids.push(x.id); else acc.push({ g: x.g, ids: [x.id] }); return acc; }, [])).flatMap(g => g.ids);
+  }
+  return ids;
+}
+function startListen(resume) {
+  const st = LI.setup;
+  let ids, i0 = 0;
+  if (resume && S.listen.bp && S.listen.bp.ids) { ids = S.listen.bp.ids.filter(id => BYID[id]); i0 = Math.min(S.listen.bp.i || 0, ids.length - 1); Object.assign(st, S.listen.bp.setup || {}); }
+  else ids = buildListenIds(st);
+  if (!ids.length) { flashConfirm("这个范围暂时没有可听的题目。"); return; }
+  LI = { setup: st, ids, i: i0, playing: false, segs: [], segIdx: 0, timer: null, sleepDeadline: st.sleep ? Date.now() + st.sleep * 60000 : 0, playStart: 0, lastCaseId: null };
+  $("li-setup").classList.add("hidden");
+  $("li-player").classList.remove("hidden");
+  loadListenQ(true);
+  playListen();
+}
+function listenSegments(q) {
+  const st = LI.setup;
+  const segs = [];
+  const co = caseOf(q);
+  if (isVisualQ(q)) {
+    segs.push({ kind: "visual", text: "第" + numToCn(q.n) + "题含表格或图片材料，请查看原题，本题跳过朗读。" });
+    return segs;
+  }
+  if (co && LI.lastCaseId !== co.cid) {
+    segs.push({ kind: "shared", text: "共用题干：" + speakNormalize(q.sh) });
+    segs.push({ kind: "sharedq", text: "本案例共" + numToCn(co.total) + "问。" });
+  }
+  if (co) segs.push({ kind: "stem", text: "第" + numToCn(co.idx + 1) + "问：" + speakNormalize(cleanStem(q.s)) });
+  else segs.push({ kind: "stem", text: "第" + numToCn(q.n) + "题：" + speakNormalize(cleanStem(q.s)) });
+  const optText = q.o.map(([k, t]) => k + "，" + speakNormalize(t)).join("。");
+  const ansText = "正确答案：" + q.a.map(k => { const o = q.o.find(x => x[0] === k); return k + "，" + (o ? speakNormalize(o[1]) : ""); }).join("；") + "。";
+  const explText = q.e ? "解析：" + speakNormalize(q.e) : "";
+  const ci = CALC_INFO[q.id];
+  const formulaText = ci ? "公式：" + speakNormalize(ci.formula) + "。代入：" + speakNormalize(ci.sub) + "。结果：" + speakNormalize(ci.result) + "。" + (ci.trap ? "易错提醒：" + speakNormalize(ci.trap) : "") : "";
+  if (st.mode === "A") {
+    segs.push({ kind: "answer", text: ansText });
+    if (st.readExpl && explText) segs.push({ kind: "expl", text: explText });
+    if (st.readFormula && formulaText) segs.push({ kind: "formula", text: formulaText });
+  } else if (st.mode === "B") {
+    if (st.readOpts) segs.push({ kind: "opts", text: "选项：" + optText + "。" });
+    if (st.think > 0) segs.push({ kind: "think", text: "", wait: st.think * 1000 });
+    segs.push({ kind: "answer", text: ansText });
+    if (st.readExpl && explText) segs.push({ kind: "expl", text: explText });
+  } else {
+    if (st.readOpts) segs.push({ kind: "opts", text: "选项：" + optText + "。" });
+    segs.push({ kind: "answer", text: ansText });
+    if (st.readExpl && explText) segs.push({ kind: "expl", text: explText });
+    if (st.readFormula && formulaText) segs.push({ kind: "formula", text: formulaText });
+  }
+  return segs;
+}
+function loadListenQ(resetCase) {
+  const q = BYID[LI.ids[LI.i]];
+  LI.segs = listenSegments(q);
+  LI.segIdx = 0;
+  $("li-count").textContent = (LI.i + 1) + "/" + LI.ids.length;
+  $("li-meta").textContent = BANKS[q.b].short + " · 第 " + q.n + " 题 · " + (q.t === "multi" ? "多选题" : "单选题") + (CALC_INFO[q.id] ? " · 计算题" : "");
+  $("li-now").textContent = (q.sh ? "共用题干：" + q.sh + "\n" : "") + cleanStem(q.s);
+  $("li-fav").textContent = (S.rec[q.id] && S.rec[q.id].fav) ? "已收藏" : "收藏";
+  saveListenBp();
+}
+function saveListenBp() {
+  S.listen.bp = { ids: LI.ids, i: LI.i, setup: LI.setup, ts: Date.now() };
+  save();
+}
+function speakSeg() {
+  if (!LI || !LI.playing) return;
+  if (LI.sleepDeadline && Date.now() >= LI.sleepDeadline) { stopListen("已到定时停止时间，播放结束。"); return; }
+  if (LI.segIdx >= LI.segs.length) { nextListenQ(); return; }
+  const seg = LI.segs[LI.segIdx];
+  const q = BYID[LI.ids[LI.i]];
+  if (seg.kind === "stem" && !LI._counted) {
+    LI._counted = true;
+    S.listen.heard[q.id] = (S.listen.heard[q.id] || 0) + 1;
+    saveListenBp();
+  }
+  $("li-status").textContent = seg.kind === "think" ? "思考中…" : "正在朗读：" + ({ shared: "共用题干", sharedq: "案例说明", stem: "题干", opts: "选项", answer: "正确答案", expl: "解析", formula: "公式", visual: "视觉题提示" }[seg.kind] || "");
+  if (seg.kind === "think") {
+    LI.timer = setTimeout(() => { LI.segIdx++; speakSeg(); }, seg.wait);
+    return;
+  }
+  const u = new SpeechSynthesisUtterance(seg.text);
+  u.lang = "zh-CN";
+  u.rate = LI.setup.rate;
+  u.onend = () => { if (!LI || !LI.playing) return; LI.segIdx++; speakSeg(); };
+  u.onerror = () => { if (!LI || !LI.playing) return; LI.segIdx++; speakSeg(); };
+  speechSynthesis.speak(u);
+}
+function playListen() {
+  if (!("speechSynthesis" in window)) { flashConfirm("当前浏览器不支持语音朗读（speechSynthesis），无法听题。请换用系统浏览器试试。"); return; }
+  LI.playing = true;
+  LI.playStart = Date.now();
+  $("li-play").textContent = "暂停";
+  speakSeg();
+}
+function pauseListen() {
+  if (!LI) return;
+  LI.playing = false;
+  if (LI.timer) { clearTimeout(LI.timer); LI.timer = null; }
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  if (LI.playStart) { S.listen.sec = (S.listen.sec || 0) + Math.round((Date.now() - LI.playStart) / 1000); LI.playStart = 0; saveListenBp(); }
+  $("li-play").textContent = "播放";
+  $("li-status").textContent = "已暂停";
+}
+function stopListen(msg) {
+  pauseListen();
+  $("li-status").textContent = msg || "已停止";
+}
+function nextListenQ() {
+  if (!LI) return;
+  const q = BYID[LI.ids[LI.i]];
+  const co = caseOf(q);
+  LI.lastCaseId = co ? co.cid : null;
+  if (LI.setup.loopOne) { LI.segIdx = 0; LI._counted = false; LI.segs = listenSegments(q); speakSeg(); return; }
+  if (LI.i >= LI.ids.length - 1) { stopListen("本轮听题已播完。"); return; }
+  LI.i++; LI._counted = false;
+  loadListenQ();
+  speakSeg();
+}
+$("li-play").addEventListener("click", () => { if (!LI) return; if (LI.playing) pauseListen(); else playListen(); });
+$("li-next").addEventListener("click", () => { if (!LI) return; if ("speechSynthesis" in window) speechSynthesis.cancel(); if (LI.timer) clearTimeout(LI.timer); LI._counted = false; if (LI.i < LI.ids.length - 1) { LI.i++; loadListenQ(); if (LI.playing) speakSeg(); } });
+$("li-prev").addEventListener("click", () => { if (!LI) return; if ("speechSynthesis" in window) speechSynthesis.cancel(); if (LI.timer) clearTimeout(LI.timer); LI._counted = false; if (LI.i > 0) { LI.i--; LI.lastCaseId = null; loadListenQ(); if (LI.playing) speakSeg(); } });
+$("li-repeat").addEventListener("click", () => { if (!LI) return; if ("speechSynthesis" in window) speechSynthesis.cancel(); if (LI.timer) clearTimeout(LI.timer); LI.lastCaseId = null; LI.segs = listenSegments(BYID[LI.ids[LI.i]]); LI.segIdx = 0; if (LI.playing) speakSeg(); });
+$("li-fav").addEventListener("click", () => { if (!LI) return; const q = BYID[LI.ids[LI.i]]; const r = rec(q.id); r.fav = !r.fav; r.u = Date.now(); save(); $("li-fav").textContent = r.fav ? "已收藏" : "收藏"; });
+$("li-mark").addEventListener("click", () => { if (!LI) return; const q = BYID[LI.ids[LI.i]]; const r = rec(q.id); if (!r.wrong) { r.wrong = true; r.due = Date.now() + DAY; r.u = Date.now(); save(); } $("li-status").textContent = "已标记复习（加入错题本）"; });
+$("li-back").addEventListener("click", () => { stopListen(); show("v-home"); });
+
+
+/* ================= 换数字变式题（系统生成，与原题隔离） ================= */
+function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function fmtNum(x, dec) { const v = Math.round(x * Math.pow(10, dec || 0)) / Math.pow(10, dec || 0); return String(v); }
+function mkOpts(correct, unit, dec) {
+  const set = new Set([correct]);
+  const factors = [0.8, 0.9, 1.1, 1.2, 1.5, 0.5, 2];
+  let guard = 0;
+  while (set.size < 4 && guard++ < 50) {
+    const v = Math.round(correct * pick(factors) * Math.pow(10, dec || 0)) / Math.pow(10, dec || 0);
+    if (v > 0) set.add(v);
+  }
+  while (set.size < 4) set.add(correct + set.size * (dec ? 0.5 : 5));
+  const vals = shuffle([...set]);
+  return { opts: vals.map((v, i) => ["ABCD"[i], fmtNum(v, dec) + (unit || "")]), answer: ["ABCD"[vals.indexOf(correct)]] };
+}
+const VARIANT_GENS = {
+  "energy": () => { const p = rnd(30, 90), f = rnd(20, 80), c = rnd(150, 350); const total = p * 4 + f * 9 + c * 4;
+    return { stem: "某人一日摄入蛋白质" + p + "g、脂肪" + f + "g、碳水化合物" + c + "g，其总能量摄入为（ ）kcal", ...mkOpts(total, "kcal"), explain: "总能量 = " + p + "×4 + " + f + "×9 + " + c + "×4 = " + total + "kcal" }; },
+  "energy-ratio": () => { const p = rnd(40, 80), f = rnd(30, 70), c = rnd(200, 300); const total = p * 4 + f * 9 + c * 4; const ratio = Math.round(f * 9 / total * 100);
+    return { stem: "某膳食蛋白质" + p + "g、脂肪" + f + "g、碳水化合物" + c + "g，脂肪供能比约为（ ）", ...mkOpts(ratio, "%"), explain: "总能量=" + total + "kcal；脂肪供能比=" + f + "×9÷" + total + "×100%≈" + ratio + "%" }; },
+  "reverse-grams": () => { const total = pick([1600, 1800, 2000, 2200, 2400]); const ratio = pick([10, 12, 15]); const g = total * ratio / 100 / 4;
+    return { stem: "某成人全天能量需要" + total + "kcal，蛋白质供能比按" + ratio + "%计，每日蛋白质需要量为（ ）g", ...mkOpts(g, "g"), explain: total + "×" + ratio + "%÷4=" + g + "g" }; },
+  "food-content": () => { const per = pick([12, 15, 18, 20, 24, 30]); const amt = pick([50, 80, 100, 150, 200]); const v = per * amt / 100;
+    return { stem: "某食物每100g含蛋白质" + per + "g，食用" + amt + "g可摄入蛋白质（ ）g", ...mkOpts(v, "g", 1), explain: amt + "×" + per + "÷100=" + v + "g" }; },
+  "per-capita": () => { const people = pick([10, 20, 25, 50]); const days = pick([3, 5, 7]); const per = pick([80, 100, 120, 150, 200]); const total = people * days * per;
+    return { stem: "某食堂" + people + "人、" + days + "天共消耗大米" + total + "g，人均每日大米摄入量为（ ）g", ...mkOpts(per, "g"), explain: total + "÷(" + people + "×" + days + ")=" + per + "g" }; },
+  "bmi": () => { const h = pick([1.6, 1.65, 1.7, 1.75, 1.8]); const w = rnd(50, 95); const bmi = Math.round(w / (h * h) * 10) / 10;
+    return { stem: "某人身高" + h + "m、体重" + w + "kg，其BMI为（ ）", ...mkOpts(bmi, "", 1), explain: w + "÷" + h + "²≈" + bmi }; },
+  "detection-rate": () => { const total = pick([100, 200, 250, 400, 500]); const pos = rnd(10, total / 2); const rate = Math.round(pos / total * 1000) / 10;
+    return { stem: "调查" + total + "名儿童，其中贫血" + pos + "名，贫血检出率为（ ）", ...mkOpts(rate, "%", 1), explain: pos + "÷" + total + "×100%=" + rate + "%" }; },
+  "milk-convert": () => { const pct = pick([18, 20, 22, 24, 26]); const amt = pick([100, 200, 400, 500]); const v = Math.round(amt * pct / 3);
+    return { stem: "某奶粉每100g含蛋白质" + pct + "g（鲜奶每100g含蛋白质3g），" + amt + "g奶粉折合鲜奶约（ ）g", ...mkOpts(v, "g"), explain: amt + "×" + pct + "÷3≈" + v + "g" }; },
+  "soy-convert": () => { const pct = pick([8, 12, 16, 20]); const amt = pick([100, 200, 300, 400]); const v = Math.round(amt * pct / 35);
+    return { stem: "某豆制品每100g含蛋白质" + pct + "g（大豆每100g含蛋白质35g），" + amt + "g该豆制品折合大豆约（ ）g", ...mkOpts(v, "g"), explain: amt + "×" + pct + "÷35≈" + v + "g" }; },
+  "person-days": () => { const a = rnd(3, 8), b = rnd(2, 6); const days = pick([3, 5, 7]); const total = a * days + b * days * 0.8;
+    return { stem: "某调查有" + a + "名标准人全程进食" + days + "天，另有" + b + "人折合系数0.8、全程进食" + days + "天，总人日数为（ ）", ...mkOpts(total, "", 1), explain: a + "×" + days + "+" + b + "×0.8×" + days + "=" + total }; },
+  "weighing": () => { const buy = pick([1000, 1500, 2000, 2500]); const waste = pick([100, 200, 300]); const left = pick([100, 150, 200]); const used = buy - waste - left;
+    return { stem: "称重法调查：某食物购入" + buy + "g，废弃" + waste + "g，餐后剩余" + left + "g，实际消耗量为（ ）g", ...mkOpts(used, "g"), explain: buy + "−" + waste + "−" + left + "=" + used + "g" }; },
+  "ffq": () => { const times = pick([2, 3, 4, 5, 7]); const each = pick([50, 80, 100, 120]); const v = Math.round(times * each / 7);
+    return { stem: "食物频率法：某人每周吃鸡蛋" + times + "次、每次" + each + "g，其鸡蛋日均摄入量约为（ ）g", ...mkOpts(v, "g"), explain: times + "×" + each + "÷7≈" + v + "g" }; },
+  "raw-cooked": () => { const ratio = pick([1.5, 2, 2.5, 3]); const raw = pick([150, 200, 300, 400]); const cooked = Math.round(raw / ratio);
+    return { stem: "某食物生熟比为" + ratio + "（生重÷熟重），生重" + raw + "g时熟重约为（ ）g", ...mkOpts(cooked, "g"), explain: raw + "÷" + ratio + "≈" + cooked + "g" }; },
+  "change-rate": () => { const old = pick([10, 12, 12.5, 15, 20]); const nw = Math.round(old * pick([0.6, 0.68, 0.75, 0.8]) * 10) / 10; const rate = Math.round((old - nw) / old * 1000) / 10;
+    return { stem: "某地居民食盐摄入量由" + old + "g/天降至" + nw + "g/天，下降率为（ ）", ...mkOpts(rate, "%", 1), explain: "(" + old + "−" + nw + ")÷" + old + "×100%=" + rate + "%" }; },
+  "exercise-energy": () => { const met = pick([3.5, 4, 5, 6, 8]); const kg = pick([55, 60, 65, 70, 75]); const h = pick([0.5, 1, 1.5]); const net = Math.round((met - 1) * kg * h);
+    return { stem: "某人体重" + kg + "kg，以" + met + "MET强度运动" + h + "小时，其净能量消耗（扣除安静状态）约为（ ）kcal", ...mkOpts(net, "kcal"), explain: "净增量=(" + met + "−1)×" + kg + "×" + h + "=" + net + "kcal（总量为" + Math.round(met * kg * h) + "kcal）" }; },
+  "protein-nitrogen": () => { const n = pick([8, 10, 12, 14, 16]); const p = n * 6.25;
+    return { stem: "凯氏定氮测得某食物氮含量为" + n + "g/100g，其蛋白质含量为（ ）g/100g", ...mkOpts(p, "g", 1), explain: n + "×6.25=" + p + "g" }; },
+  "nrv": () => { const nrv = pick([800, 1000, 1200]); const content = pick([160, 200, 240, 300, 400]); const v = Math.round(content / nrv * 100);
+    return { stem: "某食品每100g含钙" + content + "mg，钙NRV为" + nrv + "mg，其钙NRV%为（ ）", ...mkOpts(v, "%"), explain: content + "÷" + nrv + "×100%=" + v + "%" }; },
+  "inq": () => { const nd = pick([1.2, 1.5, 2, 2.5]); const ed = pick([0.5, 0.8, 1, 1.2]); const v = Math.round(nd / ed * 100) / 100;
+    return { stem: "某食物营养素密度为" + nd + "、能量密度为" + ed + "，其INQ为（ ）", ...mkOpts(v, "", 2), explain: "INQ=" + nd + "÷" + ed + "=" + v + "（>1营养质量好）" }; },
+  "aa-score": () => { const ref = pick([40, 50, 58, 66]); const got = rnd(20, ref - 5); const v = Math.round(got / ref * 100);
+    return { stem: "某蛋白质赖氨酸含量为" + got + "mg/g，参考蛋白质为" + ref + "mg/g，其赖氨酸评分为（ ）", ...mkOpts(v, ""), explain: got + "÷" + ref + "×100=" + v }; },
+  "true-digest": () => { const intake = pick([10, 12, 15]); const fecal = pick([1, 1.5, 2]); const meta = 0.5; const v = Math.round((intake - (fecal - meta)) / intake * 1000) / 10;
+    return { stem: "摄入氮" + intake + "g，粪氮" + fecal + "g，粪代谢氮" + meta + "g，真消化率为（ ）", ...mkOpts(v, "%", 1), explain: "[" + intake + "−(" + fecal + "−" + meta + ")]÷" + intake + "×100%=" + v + "%" }; },
+  "bio-value": () => { const absorbed = pick([8, 9, 10]); const retained = rnd(5, absorbed - 1); const v = Math.round(retained / absorbed * 100);
+    return { stem: "吸收氮" + absorbed + "g，储留氮" + retained + "g，生物价为（ ）", ...mkOpts(v, ""), explain: retained + "÷" + absorbed + "×100=" + v }; },
+  "net-util": () => { const intake = pick([10, 12, 15]); const retained = rnd(5, intake - 2); const v = Math.round(retained / intake * 1000) / 10;
+    return { stem: "摄入氮" + intake + "g，储留氮" + retained + "g，蛋白质净利用率为（ ）", ...mkOpts(v, "%", 1), explain: retained + "÷" + intake + "×100%=" + v + "%" }; },
+  "n-balance": () => { const intake = pick([12, 14, 16]); const urine = pick([8, 9, 10]); const fecal = pick([1, 1.5, 2]); const other = 0.5; const v = Math.round((intake - urine - fecal - other) * 10) / 10;
+    return { stem: "摄入氮" + intake + "g，尿氮" + urine + "g，粪氮" + fecal + "g，其他氮损失" + other + "g，氮平衡为（ ）g", ...mkOpts(v, "g", 1), explain: intake + "−" + urine + "−" + fecal + "−" + other + "=" + v + "g" }; },
+  "zscore": () => { const median = pick([12, 15, 18, 20]); const sd = pick([1, 1.5, 2]); const x = Math.round((median - sd * pick([1, 1.5, 2, 2.5])) * 10) / 10; const v = Math.round((x - median) / sd * 10) / 10;
+    return { stem: "某儿童体重" + x + "kg，同年龄参考中位数" + median + "kg、标准差" + sd + "kg，其体重Z评分为（ ）", ...mkOpts(v, "", 1), explain: "(" + x + "−" + median + ")÷" + sd + "=" + v }; },
+  "infant-weight": () => { const birth = pick([3, 3.2, 3.5]); const month = rnd(2, 6); const v = Math.round((birth + month * 0.7) * 10) / 10;
+    return { stem: "婴儿出生体重" + birth + "kg，" + month + "月龄时参考体重约为（ ）kg", ...mkOpts(v, "kg", 1), explain: birth + "+" + month + "×0.7=" + v + "kg" }; },
+  "pregnancy-gain": () => { const bmi = pick([17.5, 21, 26, 31]); const range = bmi < 18.5 ? "12.5~18kg" : bmi < 24 ? "11.5~16kg" : bmi < 28 ? "7~11.5kg" : "5~9kg";
+    const all = ["12.5~18kg", "11.5~16kg", "7~11.5kg", "5~9kg"];
+    const opts = shuffle(all).map((t, i) => ["ABCD"[i], t]);
+    return { stem: "孕妇孕前BMI为" + bmi + "，其孕期适宜增重范围为（ ）", opts, answer: ["ABCD"[opts.findIndex(o => o[1] === range)]], explain: "孕前BMI " + bmi + " 对应适宜增重 " + range }; },
+  "sodium-salt": () => { const na = pick([800, 1200, 1600, 2000, 2400]); const v = Math.round(na * 2.54 / 1000 * 10) / 10;
+    return { stem: "某食品含钠" + na + "mg，相当于食盐约（ ）g", ...mkOpts(v, "g", 1), explain: na + "×2.54÷1000≈" + v + "g" }; },
+  "energy-unit": () => { const kcal = pick([100, 200, 250, 400, 500]); const v = Math.round(kcal * 4.184);
+    return { stem: kcal + "kcal换算为千焦约为（ ）kJ", ...mkOpts(v, "kJ"), explain: kcal + "×4.184≈" + v + "kJ" }; },
+  "equal-energy": () => { const a = pick([50, 100, 150]); const ea = pick([200, 300, 400]); const eb = pick([100, 150, 250]); const v = Math.round(a * ea / eb);
+    return { stem: "食物甲每100g供能" + ea + "kcal，食物乙每100g供能" + eb + "kcal。用食物乙等能量替换" + a + "g食物甲，需食物乙约（ ）g", ...mkOpts(v, "g"), explain: a + "×" + ea + "÷" + eb + "≈" + v + "g" }; }
+};
+let VA = null;
+function openVariant(cat) {
+  const cats = cat ? [cat] : Object.keys(VARIANT_GENS);
+  VA = { cats, i: 0, cur: null, judged: false };
+  show("v-variant");
+  nextVariant();
+}
+function nextVariant() {
+  const cat = pick(VA.cats);
+  const g = VARIANT_GENS[cat]();
+  VA.cur = Object.assign({ cat }, g);
+  VA.judged = false;
+  VA.i++;
+  $("va-title").textContent = "换数字练习";
+  $("va-count").textContent = "第 " + VA.i + " 题 · 累计 " + S.variant.done + " 题";
+  $("va-cat").textContent = FORMULA_CATS[cat] ? FORMULA_CATS[cat].name : cat;
+  $("va-stem").textContent = g.stem;
+  const box = $("va-opts"); box.innerHTML = "";
+  g.opts.forEach(([k, txt]) => {
+    const b = document.createElement("button"); b.className = "opt";
+    b.innerHTML = '<span class="k"></span><span class="t"></span>';
+    b.querySelector(".k").textContent = k; b.querySelector(".t").textContent = txt;
+    b.addEventListener("click", () => judgeVariant(k, b));
+    box.appendChild(b);
+  });
+  $("va-verdict").classList.add("hidden");
+  $("va-expl").classList.add("hidden");
+}
+function judgeVariant(k, btn) {
+  if (VA.judged) return;
+  VA.judged = true;
+  const ok = VA.cur.answer.includes(k);
+  S.variant.byCat[VA.cur.cat] = S.variant.byCat[VA.cur.cat] || { done: 0, right: 0 };
+  S.variant.byCat[VA.cur.cat].done++;
+  if (ok) S.variant.byCat[VA.cur.cat].right++;
+  S.variant.done = Object.values(S.variant.byCat).reduce((s, v) => s + v.done, 0);
+  S.variant.right = Object.values(S.variant.byCat).reduce((s, v) => s + v.right, 0);
+  save();
+  [...$("va-opts").children].forEach(b => {
+    b.disabled = true;
+    const kk = b.querySelector(".k").textContent;
+    if (VA.cur.answer.includes(kk)) b.classList.add("right");
+    else if (kk === k) b.classList.add("wrong");
+  });
+  const v = $("va-verdict");
+  v.classList.remove("hidden");
+  v.className = "verdict " + (ok ? "ok" : "bad");
+  v.innerHTML = ok ? "<b>✓ 回答正确</b>" : "<b>✗ 回答错误</b><br>正确答案：" + VA.cur.answer.join("、");
+  const e = $("va-expl");
+  e.classList.remove("hidden");
+  e.innerHTML = '<div class="lab">计算过程</div><div>' + esc(VA.cur.explain) + '</div><div class="src">系统生成变式题，公式：' + esc(FORMULA_CATS[VA.cur.cat] ? FORMULA_CATS[VA.cur.cat].formula : "") + "</div>";
+  $("va-count").textContent = "第 " + VA.i + " 题 · 累计 " + S.variant.done + " 题 · 答对 " + S.variant.right;
+}
+$("va-next").addEventListener("click", () => nextVariant());
+$("va-skip").addEventListener("click", () => nextVariant());
+$("va-back").addEventListener("click", () => show("v-home"));
+
 /* ================= 模拟考试 ================= */
 function examSess(kind) {
   const s = S.sess["exam-" + kind];
@@ -1236,6 +2067,25 @@ function renderExamPick() {
     wrap.appendChild(card);
   });
 }
+/* 技能组卷：按案例整组抽取保持共用题干完整性；整组放不下时用无背景单题补足，仍不足才拆最后一组并在题面保留背景 */
+function drawSkillsExamIds() {
+  const TARGET = 25;
+  const cases = shuffle(CASES);
+  const singles = shuffle(QUESTIONS.filter(q => q.b === "skills" && !q.sh).map(q => q.id));
+  const ids = [];
+  for (const cs of cases) {
+    if (ids.length + cs.ids.length <= TARGET) ids.push(...cs.ids);
+    if (ids.length >= TARGET) break;
+  }
+  for (const id of singles) { if (ids.length >= TARGET) break; ids.push(id); }
+  if (ids.length < TARGET) {
+    for (const cs of cases) {
+      for (const id of cs.ids) { if (ids.length >= TARGET) break; if (!ids.includes(id)) ids.push(id); }
+      if (ids.length >= TARGET) break;
+    }
+  }
+  return ids.slice(0, TARGET);
+}
 function startExam(kind, fresh) {
   const title = kind === "theory" ? "理论知识模拟考试" : "专业技能模拟考试";
   const saved = fresh ? null : examSess(kind);
@@ -1258,7 +2108,7 @@ function startExam(kind, fresh) {
     const multis = shuffle(QUESTIONS.filter(q => q.b === "theory-multi").map(q => q.id)).slice(0, 15);
     ids = singles.concat(multis); minutes = 90;
   } else {
-    ids = shuffle(QUESTIONS.filter(q => q.b === "skills").map(q => q.id)).slice(0, 25);
+    ids = drawSkillsExamIds();
     minutes = 60;
   }
   cur = { kind: "exam", examKind: kind, mode: "exam", ids, i: 0, ans: {}, judged: {}, sessKey: "exam-" + kind, title, submitted: false, deadline: Date.now() + minutes * 60000, eid: "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
@@ -1304,7 +2154,7 @@ function submitExam(auto) {
       const ok = isCorrect(q, cur.ans[id] || []);
       if (ok) { score += examPoints(q); right++; }
       // 考试结果计入练习记录：答对计数，答错进错题本
-      const r = rec(id); r.a++; r.u = Date.now(); if (ok) r.r++; else { r.wrong = true; r.streak = 0; r.stage = -1; r.cdue = 0; r.due = Date.now() + DAY; }
+      const r = rec(id); const ft = r.a === 0; r.a++; r.u = Date.now(); if (ft) { const td = fmtDate(Date.now()); if (S.daily.date !== td) S.daily = { date: td, fresh: 0 }; S.daily.fresh++; } if (ok) r.r++; else { r.wrong = true; r.w = (r.w || 0) + 1; r.lastWrong = Date.now(); r.streak = 0; r.stage = -1; r.cdue = 0; r.due = Date.now() + DAY; }
     });
     S.exams.unshift({ kind: cur.examKind, score, right, total: cur.ids.length, ts: Date.now(), eid: cur.eid });
   }
@@ -1316,15 +2166,115 @@ function submitExam(auto) {
   $("r-pass").textContent = pass ? "✓ 及格" : "✗ 未及格";
   $("r-pass").style.color = pass ? "var(--ok)" : "var(--bad)";
   $("r-detail").textContent = (cur.examKind === "theory" ? "理论知识" : "专业技能") + " · 答对 " + right + " / " + cur.ids.length + " 题 · " + fmtDate(Date.now());
+  $("r-target").textContent = score >= 70 ? "已达到 70 分复习目标线。" : "距 70 分复习目标线还差 " + (70 - score) + " 分（目标线仅作复习参考，及格线为 60 分，两科分别判定、不互补）。";
+  cur.examWrong = cur.ids.filter(id => !isCorrect(BYID[id], cur.ans[id] || []));
+  $("r-redo").classList.toggle("hidden", !cur.examWrong.length);
   show("v-result");
 }
 $("q-submit").addEventListener("click", () => submitExam(false));
 $("r-review").addEventListener("click", () => { cur.i = 0; show("v-quiz"); renderQ(); });
 $("r-again").addEventListener("click", () => startExam(cur.examKind));
+$("r-redo").addEventListener("click", () => { if (cur && cur.examWrong && cur.examWrong.length) startPractice({ mode: "exam-wrong", ids: cur.examWrong }); });
 $("exam-theory").addEventListener("click", () => startExam("theory"));
 $("exam-skills").addEventListener("click", () => startExam("skills"));
 
 /* ================= 列表页 ================= */
+
+function catStats(cat) {
+  const ids = calcCatIds(cat);
+  let done = 0, a = 0, r = 0;
+  ids.forEach(id => { const x = S.rec[id]; if (x) { if (x.a > 0) done++; a += x.a; r += x.r; } });
+  return { total: ids.length, done, acc: a ? Math.round(r / a * 100) : null };
+}
+function renderCalcHub(body) {
+  body.innerHTML = "";
+  const mk = (title, sub, fn) => {
+    const b = document.createElement("button"); b.className = "bankrow";
+    b.innerHTML = '<div class="grow"><b></b><div class="small"></div></div>';
+    b.querySelector("b").textContent = title; b.querySelector(".small").textContent = sub;
+    b.addEventListener("click", fn); body.appendChild(b);
+  };
+  mk("全部计算题", "共 " + calcIds().length + " 题", () => startPractice({ mode: "calc" }));
+  mk("计算错题", "计算题中当前答错的题", () => startPractice({ mode: "calc-wrong" }));
+  mk("未掌握计算题", "未练或仍答错的计算题", () => startPractice({ mode: "calc-unmastered" }));
+  mk("换数字练习", "系统按公式生成变式题，与原题隔离统计", () => openVariant());
+  mk("公式速查", "全部公式卡：公式、场景、口诀、正确率", () => showList("formula"));
+  const sec = document.createElement("div"); sec.className = "sec-title"; sec.textContent = "按题库"; body.appendChild(sec);
+  BANK_KEYS.forEach(bk => { const n = calcIds().filter(id => BYID[id].b === bk).length; if (n) mk(BANKS[bk].name, n + " 道计算题", () => startPractice({ mode: "calc-bank", bank: bk })); });
+  const sec2 = document.createElement("div"); sec2.className = "sec-title"; sec2.textContent = "按公式分类"; body.appendChild(sec2);
+  Object.keys(FORMULA_CATS).forEach(cat => {
+    const st = catStats(cat);
+    if (!st.total) return;
+    mk(FORMULA_CATS[cat].name, st.total + " 题 · 已练 " + st.done + (st.acc !== null ? " · 正确率 " + st.acc + "%" : ""), () => startPractice({ mode: "calc-cat", cat }));
+  });
+}
+function renderFormulaList(body) {
+  body.innerHTML = "";
+  Object.keys(FORMULA_CATS).forEach(cat => {
+    const c = FORMULA_CATS[cat], st = catStats(cat);
+    const d = document.createElement("div"); d.className = "fcard";
+    d.innerHTML = "<b></b><div class=\"f\"></div><div class=\"small\"></div>";
+    d.querySelector("b").textContent = c.name;
+    d.querySelector(".f").textContent = c.formula;
+    d.querySelector(".small").textContent = "适用：" + c.scene + " · 口诀：" + c.mnemonic + " · 原题 " + st.total + " 道 · 已练 " + st.done + (st.acc !== null ? " · 正确率 " + st.acc + "%" : "");
+    if (st.total) {
+      const b = document.createElement("button"); b.className = "btn"; b.textContent = "练这类题"; b.style.marginTop = "8px";
+      b.addEventListener("click", () => startPractice({ mode: "calc-cat", cat }));
+      d.appendChild(b);
+      const vb = document.createElement("button"); vb.className = "btn"; vb.textContent = "换数字练习"; vb.style.marginTop = "8px"; vb.style.marginLeft = "8px";
+      vb.addEventListener("click", () => openVariant(cat));
+      d.appendChild(vb);
+    }
+    body.appendChild(d);
+  });
+}
+function renderCaseList(body) {
+  body.innerHTML = "";
+  const mk = (title, sub, fn) => {
+    const b = document.createElement("button"); b.className = "bankrow";
+    b.innerHTML = '<div class="grow"><b></b><div class="small"></div></div>';
+    b.querySelector("b").textContent = title; b.querySelector(".small").textContent = sub;
+    b.addEventListener("click", fn); body.appendChild(b);
+  };
+  mk("全部案例顺序练", "共 " + CASES.length + " 个案例 · " + CASES.reduce((s, c) => s + c.ids.length, 0) + " 题", () => startPractice({ mode: "case-all" }));
+  mk("按案例随机", "案例整组随机，不拆组", () => startPractice({ mode: "case-rand" }));
+  const sec = document.createElement("div"); sec.className = "sec-title"; sec.textContent = "逐个案例"; body.appendChild(sec);
+  CASES.forEach(cs => {
+    const done = cs.ids.filter(id => S.rec[id] && S.rec[id].a > 0).length;
+    mk("案例 · 技能第" + cs.first + "题起（" + cs.ids.length + " 问）", cs.sh.slice(0, 40) + "… · 已练 " + done + "/" + cs.ids.length, () => startPractice({ mode: "case", caseId: cs.id }));
+  });
+}
+function renderWrongFilter(body) {
+  body.innerHTML = "";
+  const mk = (title, sub, fn) => {
+    const b = document.createElement("button"); b.className = "bankrow";
+    b.innerHTML = '<div class="grow"><b></b><div class="small"></div></div>';
+    b.querySelector("b").textContent = title; b.querySelector(".small").textContent = sub;
+    b.addEventListener("click", fn); body.appendChild(b);
+  };
+  mk("全部错题", "当前错题 " + wrongIds().length + " 道", () => startPractice({ mode: "wrong" }));
+  Object.keys(WRONG_FILTERS).forEach(f => {
+    const n = wrongFilterIds(f).length;
+    mk(WRONG_FILTERS[f], n + " 道", () => startPractice({ mode: "wrong-filter", filter: f }));
+  });
+  const note = document.createElement("p"); note.className = "small";
+  note.textContent = "错误次数为历史累计，答对一次不会清零；「已攻克」指曾答错后已答对移出的题。";
+  body.appendChild(note);
+}
+function renderMultiHub(body) {
+  body.innerHTML = "";
+  const mk = (title, sub, fn) => {
+    const b = document.createElement("button"); b.className = "bankrow";
+    b.innerHTML = '<div class="grow"><b></b><div class="small"></div></div>';
+    b.querySelector("b").textContent = title; b.querySelector(".small").textContent = sub;
+    b.addEventListener("click", fn); body.appendChild(b);
+  };
+  mk("全部多选题", "共 " + QUESTIONS.filter(q => q.t === "multi").length + " 题", () => startPractice({ mode: "multi" }));
+  mk("多选错题", "多选题中当前答错的题", () => startPractice({ mode: "multi-wrong" }));
+  const note = document.createElement("p"); note.className = "small";
+  note.textContent = "判分后会显示正确选项集合、漏选与误选；误选原因只引用原解析中能对应的说明，无依据不编造。";
+  body.appendChild(note);
+}
 function showList(which) {
   const t = $("l-title"), body = $("l-body");
   body.innerHTML = "";
@@ -1413,6 +2363,21 @@ function showList(which) {
       if (!txt) { flashConfirm("先把备份文本粘贴到文本框里，或用「选择备份文件导入」。"); return; }
       importFromText(txt);
     });
+  } else if (which === "calc-hub") {
+    t.textContent = "计算专项";
+    renderCalcHub(body);
+  } else if (which === "formula") {
+    t.textContent = "公式速查";
+    renderFormulaList(body, false);
+  } else if (which === "case-list") {
+    t.textContent = "共用题干专项";
+    renderCaseList(body);
+  } else if (which === "wrongfilter") {
+    t.textContent = "错题本 · 按错误次数筛选";
+    renderWrongFilter(body);
+  } else if (which === "multi-hub") {
+    t.textContent = "多选强化";
+    renderMultiHub(body);
   } else if (which === "examlog") {
     t.textContent = "考试记录";
     if (!S.exams.length) {
@@ -1883,10 +2848,22 @@ $("prof-new").addEventListener("keydown", e => { if (e.key === "Enter") $("prof-
 /* ================= 首页入口 ================= */
 $("m-seq").addEventListener("click", () => startPractice({ mode: "seq", bank: null }));
 $("m-rand").addEventListener("click", () => startPractice({ mode: "rand", bank: null }));
-$("m-wrong").addEventListener("click", () => startPractice({ mode: "wrong" }));
+$("m-wrong").addEventListener("click", () => showList("wrongfilter"));
 $("m-review").addEventListener("click", () => startPractice({ mode: "review" }));
 $("m-exam").addEventListener("click", () => show("v-exampick"));
 $("m-fav").addEventListener("click", () => startPractice({ mode: "fav" }));
+$("m-listen").addEventListener("click", () => openListen());
+$("m-quick").addEventListener("click", () => startPractice({ mode: "quick", bank: null }));
+$("m-calc").addEventListener("click", () => showList("calc-hub"));
+$("m-case").addEventListener("click", () => showList("case-list"));
+$("m-multi").addEventListener("click", () => showList("multi-hub"));
+$("m-formula").addEventListener("click", () => showList("formula"));
+$("m-font").addEventListener("click", () => {
+  const order = [1, 1.15, 1.3];
+  const i = order.indexOf((S.settings && S.settings.fontScale) || 1);
+  S.settings.fontScale = order[(i + 1) % order.length];
+  save(); applyFont();
+});
 $("m-recite").addEventListener("click", () => startPractice({ mode: "recite", bank: null }));
 $("m-conq").addEventListener("click", () => showList("conq"));
 $("m-stats").addEventListener("click", () => showList("stats"));
@@ -1941,6 +2918,7 @@ window.addEventListener("pagehide", () => {
 
 /* ===== 启动：V2 迁移 → 完整性检查/自动快照 → 渲染 ===== */
 migrateV2();
+applyFont();
 renderHome();
 updateSaveUI(true);
 bootSnapshotAndIntegrity();
@@ -1956,7 +2934,11 @@ window.__GGQ = {
   pickOption, recordAnswer, persistSess, mergeStates, parseBackup, applyImport,
   buildBackup, buildSingleBackup, idbSnapshot, idbListSnapshots, restoreSnapshot,
   showList, show, countDoneState, resolveAnomalyContinue,
-  getCur: () => cur, getSel: () => sel, QUESTIONS, BYID
+  getCur: () => cur, getSel: () => sel, QUESTIONS, BYID,
+  CALC_INFO, FORMULA_CATS, CASES, CASE_OF, calcIds, calcCatIds, wrongFilterIds,
+  speakNormalize, numToCn, intToCn, listenSegments, buildListenIds, VARIANT_GENS, drawSkillsExamIds,
+  getLI: () => LI, startListen, playListen, pauseListen, openVariant, nextVariant,
+  showCaseReview, multiFeedbackHtml, renderExamHome
 };
 
 </script>
