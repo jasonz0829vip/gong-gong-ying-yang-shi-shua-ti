@@ -513,7 +513,7 @@ const LS_KEY = "ggnutrition_quiz_v1";
 const LS_PROFILES = "ggnutrition_quiz_profiles_v1";
 const LS_OLD = "yyqs_v1";
 const DAY = 86400000;
-const APP_VERSION = "2.0.1";
+const APP_VERSION = "2.0.2";
 
 /* ===== V2 第一阶段：数据安全全局状态 ===== */
 let ANOMALY = null;              // {type,key,profileId,raw,quarantineKey,msg} 未解决前暂停覆盖对应键
@@ -1427,6 +1427,8 @@ function renderQ() {
       e.innerHTML = '<div class="lab">解析</div><div class="et"></div><div class="src"></div>';
       e.querySelector(".et").textContent = q.e;
       e.querySelector(".src").textContent = q.es === "src" ? "来源：培训资料原解析" : "解析由 AI 生成，仅供参考，以教材为准";
+    } else if (CALC_INFO[q.id]) {
+      e.innerHTML = '<div class="lab">解析</div><div class="src">原题暂无文字解析，以下为计算解析补充</div>';
     } else {
       e.innerHTML = '<div class="lab">解析</div><div>解析待补充</div><div class="src">解析由 AI 生成，仅供参考，以教材为准</div>';
     }
